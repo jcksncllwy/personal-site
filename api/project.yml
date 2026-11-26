@@ -8,3 +8,20 @@ packages:
           timeout: 15000
         environment:
           RESEND_API_KEY: ${RESEND_API_KEY}
+  # /decisions: password-protected web copy of the decision board (see the function's header comment)
+  - name: decisions
+    functions:
+      - name: web
+        runtime: nodejs:18
+        web: raw
+        limits:
+          timeout: 15000
+          memory: 256
+        environment:
+          DECISIONS_PASS_HASH: ${DECISIONS_PASS_HASH}
+          DECISIONS_SESSION_SECRET: ${DECISIONS_SESSION_SECRET}
+          DECISIONS_S3_KEY: ${DECISIONS_S3_KEY}
+          DECISIONS_S3_SECRET: ${DECISIONS_S3_SECRET}
+          DECISIONS_BUCKET: jc-decision-board
+          DECISIONS_S3_ENDPOINT: https://sfo3.digitaloceanspaces.com
+          DECISIONS_S3_REGION: sfo3
