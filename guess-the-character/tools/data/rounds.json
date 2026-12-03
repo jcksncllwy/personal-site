@@ -1,0 +1,2042 @@
+[
+ {
+  "episode": 1,
+  "round": 1,
+  "hint": "are anthropomorphic animals",
+  "a": {
+   "slug": "po",
+   "name": "Po",
+   "source": "Kung Fu Panda",
+   "wiki": "Po (Kung Fu Panda)"
+  },
+  "b": {
+   "slug": "garfield",
+   "name": "Garfield",
+   "source": "",
+   "wiki": "Garfield (character)"
+  }
+ },
+ {
+  "episode": 1,
+  "round": 2,
+  "hint": "are from a video game named after them",
+  "a": {
+   "slug": "spyro",
+   "name": "Spyro",
+   "source": "Spyro the Dragon",
+   "wiki": "Spyro (character)"
+  },
+  "b": {
+   "slug": "pac-man",
+   "name": "Pac-Man",
+   "source": "",
+   "wiki": "Pac-Man (character)"
+  }
+ },
+ {
+  "episode": 1,
+  "round": 3,
+  "hint": "are green",
+  "a": {
+   "slug": "green-m-m",
+   "name": "Green M&M",
+   "source": "M&M's",
+   "wiki": "M&M's"
+  },
+  "b": {
+   "slug": "yoda",
+   "name": "Yoda",
+   "source": "Star Wars",
+   "wiki": "Yoda"
+  }
+ },
+ {
+  "episode": 1,
+  "round": 4,
+  "hint": "wear a hat",
+  "a": {
+   "slug": "willy-wonka",
+   "name": "Willy Wonka",
+   "source": "",
+   "wiki": "Willy Wonka"
+  },
+  "b": {
+   "slug": "woody",
+   "name": "Woody",
+   "source": "Toy Story",
+   "wiki": "Woody (Toy Story)"
+  }
+ },
+ {
+  "episode": 2,
+  "round": 1,
+  "hint": "are robots",
+  "a": {
+   "slug": "wall-e",
+   "name": "WALL-E",
+   "source": "",
+   "wiki": "WALL-E (character)"
+  },
+  "b": {
+   "slug": "bender",
+   "name": "Bender",
+   "source": "Futurama",
+   "wiki": "Bender (Futurama)"
+  }
+ },
+ {
+  "episode": 2,
+  "round": 2,
+  "hint": "are aliens",
+  "a": {
+   "slug": "venom",
+   "name": "Venom",
+   "source": "Marvel",
+   "wiki": "Venom (Marvel Comics character)"
+  },
+  "b": {
+   "slug": "megamind",
+   "name": "Megamind",
+   "source": "",
+   "wiki": "Megamind"
+  }
+ },
+ {
+  "episode": 2,
+  "round": 3,
+  "hint": "are from a Disney animated movie",
+  "a": {
+   "slug": "hades",
+   "name": "Hades",
+   "source": "Hercules",
+   "wiki": "Hades (Disney)"
+  },
+  "b": {
+   "slug": "rapunzel",
+   "name": "Rapunzel",
+   "source": "Tangled",
+   "wiki": "Rapunzel (Tangled)"
+  }
+ },
+ {
+  "episode": 3,
+  "round": 1,
+  "hint": "are from an MCU movie",
+  "a": {
+   "slug": "drax-the-destroyer",
+   "name": "Drax the Destroyer",
+   "source": "Marvel Cinematic Universe",
+   "wiki": "Drax the Destroyer"
+  },
+  "b": {
+   "slug": "mysterio",
+   "name": "Mysterio",
+   "source": "Marvel Cinematic Universe",
+   "wiki": "Mysterio (Quentin Beck)"
+  }
+ },
+ {
+  "episode": 3,
+  "round": 2,
+  "hint": "are blue",
+  "a": {
+   "slug": "ice-king",
+   "name": "Ice King",
+   "source": "Adventure Time",
+   "wiki": "Ice King"
+  },
+  "b": {
+   "slug": "cookie-monster",
+   "name": "Cookie Monster",
+   "source": "Sesame Street",
+   "wiki": "Cookie Monster"
+  }
+ },
+ {
+  "episode": 3,
+  "round": 3,
+  "hint": "are real-life animals",
+  "a": {
+   "slug": "an-ostrich",
+   "name": "An ostrich",
+   "source": "Real animal",
+   "wiki": "Ostrich"
+  },
+  "b": {
+   "slug": "a-moose",
+   "name": "A moose",
+   "source": "Real animal",
+   "wiki": "Moose"
+  }
+ },
+ {
+  "episode": 4,
+  "round": 1,
+  "hint": "have a lot of money",
+  "a": {
+   "slug": "smaug",
+   "name": "Smaug",
+   "source": "The Hobbit",
+   "wiki": "Smaug"
+  },
+  "b": {
+   "slug": "tom-nook",
+   "name": "Tom Nook",
+   "source": "Animal Crossing",
+   "wiki": "Tom Nook"
+  }
+ },
+ {
+  "episode": 4,
+  "round": 2,
+  "hint": "work in the food industry",
+  "a": {
+   "slug": "mr-krabs",
+   "name": "Mr. Krabs",
+   "source": "SpongeBob SquarePants",
+   "wiki": "Mr. Krabs"
+  },
+  "b": {
+   "slug": "gus-fring",
+   "name": "Gus Fring",
+   "source": "Breaking Bad",
+   "wiki": "Gus Fring"
+  }
+ },
+ {
+  "episode": 4,
+  "round": 3,
+  "hint": "die in their series",
+  "a": {
+   "slug": "dobby",
+   "name": "Dobby",
+   "source": "Harry Potter",
+   "wiki": "Dobby (Harry Potter)"
+  },
+  "b": {
+   "slug": "goku",
+   "name": "Goku",
+   "source": "Dragon Ball",
+   "wiki": "Goku"
+  }
+ },
+ {
+  "episode": 4,
+  "round": 4,
+  "hint": "don't have any limbs",
+  "a": {
+   "slug": "thomas-the-tank-engine",
+   "name": "Thomas the Tank Engine",
+   "source": "Thomas & Friends",
+   "wiki": "Thomas the Tank Engine"
+  },
+  "b": {
+   "slug": "larry-the-cucumber",
+   "name": "Larry the Cucumber",
+   "source": "VeggieTales",
+   "wiki": "Larry the Cucumber"
+  }
+ },
+ {
+  "episode": 5,
+  "round": 1,
+  "hint": "are ocean animals",
+  "a": {
+   "slug": "a-sea-urchin",
+   "name": "A sea urchin",
+   "source": "Real animal",
+   "wiki": "Sea urchin"
+  },
+  "b": {
+   "slug": "a-seahorse",
+   "name": "A seahorse",
+   "source": "Real animal",
+   "wiki": "Seahorse"
+  }
+ },
+ {
+  "episode": 5,
+  "round": 2,
+  "hint": "wear a bow tie",
+  "a": {
+   "slug": "freddy-fazbear",
+   "name": "Freddy Fazbear",
+   "source": "Five Nights at Freddy's",
+   "wiki": "Five Nights at Freddy's"
+  },
+  "b": {
+   "slug": "jack-skellington",
+   "name": "Jack Skellington",
+   "source": "The Nightmare Before Christmas",
+   "wiki": "Jack Skellington"
+  }
+ },
+ {
+  "episode": 5,
+  "round": 3,
+  "hint": "are cats",
+  "a": {
+   "slug": "meowth",
+   "name": "Meowth",
+   "source": "Pok\u00e9mon",
+   "wiki": "Meowth"
+  },
+  "b": {
+   "slug": "hello-kitty",
+   "name": "Hello Kitty",
+   "source": "Sanrio",
+   "wiki": "Hello Kitty"
+  }
+ },
+ {
+  "episode": 5,
+  "round": 4,
+  "hint": "are edible",
+  "a": {
+   "slug": "mr-peanut",
+   "name": "Mr. Peanut",
+   "source": "Planters",
+   "wiki": "Mr. Peanut"
+  },
+  "b": {
+   "slug": "lemongrab",
+   "name": "Lemongrab",
+   "source": "Adventure Time",
+   "wiki": "Adventure Time"
+  }
+ },
+ {
+  "episode": 6,
+  "round": 1,
+  "hint": "have wings",
+  "a": {
+   "slug": "buzz-lightyear",
+   "name": "Buzz Lightyear",
+   "source": "Toy Story",
+   "wiki": "Buzz Lightyear"
+  },
+  "b": {
+   "slug": "jollibee",
+   "name": "Jollibee",
+   "source": "",
+   "wiki": "Jollibee"
+  }
+ },
+ {
+  "episode": 6,
+  "round": 2,
+  "hint": "never show their face",
+  "a": {
+   "slug": "among-us-crewmate",
+   "name": "Among Us crewmate",
+   "source": "Among Us",
+   "wiki": "Among Us"
+  },
+  "b": {
+   "slug": "shy-guy",
+   "name": "Shy Guy",
+   "source": "Super Mario",
+   "wiki": "Shy Guy"
+  }
+ },
+ {
+  "episode": 6,
+  "round": 3,
+  "hint": "are healers",
+  "a": {
+   "slug": "tony-tony-chopper",
+   "name": "Tony Tony Chopper",
+   "source": "One Piece",
+   "wiki": "Tony Tony Chopper"
+  },
+  "b": {
+   "slug": "jesus",
+   "name": "Jesus",
+   "source": "The Bible",
+   "wiki": "Jesus"
+  }
+ },
+ {
+  "episode": 6,
+  "round": 4,
+  "hint": "are dads",
+  "a": {
+   "slug": "goofy",
+   "name": "Goofy",
+   "source": "Disney",
+   "wiki": "Goofy"
+  },
+  "b": {
+   "slug": "hank-hill",
+   "name": "Hank Hill",
+   "source": "King of the Hill",
+   "wiki": "Hank Hill"
+  }
+ },
+ {
+  "episode": 7,
+  "round": 1,
+  "hint": "look weak but would destroy you in real life",
+  "a": {
+   "slug": "chiaotzu",
+   "name": "Chiaotzu",
+   "source": "Dragon Ball",
+   "wiki": "Chiaotzu"
+  },
+  "b": {
+   "slug": "iggy",
+   "name": "Iggy",
+   "source": "JoJo's Bizarre Adventure",
+   "wiki": "Iggy (JoJo's Bizarre Adventure)"
+  }
+ },
+ {
+  "episode": 7,
+  "round": 2,
+  "hint": "are moms",
+  "a": {
+   "slug": "toriel",
+   "name": "Toriel",
+   "source": "Undertale",
+   "wiki": "Toriel"
+  },
+  "b": {
+   "slug": "judy-neutron",
+   "name": "Judy Neutron",
+   "source": "Jimmy Neutron",
+   "wiki": "The Adventures of Jimmy Neutron, Boy Genius"
+  }
+ },
+ {
+  "episode": 7,
+  "round": 3,
+  "hint": "are in Super Smash Bros.",
+  "a": {
+   "slug": "mewtwo",
+   "name": "Mewtwo",
+   "source": "Pok\u00e9mon",
+   "wiki": "Mewtwo"
+  },
+  "b": {
+   "slug": "bowser",
+   "name": "Bowser",
+   "source": "Super Mario",
+   "wiki": "Bowser (character)"
+  }
+ },
+ {
+  "episode": 7,
+  "round": 4,
+  "hint": "are brands of water",
+  "a": {
+   "slug": "voss",
+   "name": "Voss",
+   "source": "Bottled water",
+   "wiki": "Voss (water)"
+  },
+  "b": {
+   "slug": "liquid-death",
+   "name": "Liquid Death",
+   "source": "Canned water",
+   "wiki": "Liquid Death"
+  }
+ },
+ {
+  "episode": 8,
+  "round": 1,
+  "hint": "are famous siblings",
+  "a": {
+   "slug": "huey-dewey-and-louie",
+   "name": "Huey, Dewey, and Louie",
+   "source": "Disney",
+   "wiki": "Huey, Dewey, and Louie"
+  },
+  "b": {
+   "slug": "scar-and-mufasa",
+   "name": "Scar and Mufasa",
+   "source": "The Lion King",
+   "wiki": "Scar (The Lion King)"
+  }
+ },
+ {
+  "episode": 8,
+  "round": 2,
+  "hint": "do not wear pants",
+  "a": {
+   "slug": "crazy-frog",
+   "name": "Crazy Frog",
+   "source": "",
+   "wiki": "Crazy Frog"
+  },
+  "b": {
+   "slug": "the-grinch",
+   "name": "The Grinch",
+   "source": "How the Grinch Stole Christmas!",
+   "wiki": "Grinch"
+  }
+ },
+ {
+  "episode": 8,
+  "round": 3,
+  "hint": "are brands of cereal",
+  "a": {
+   "slug": "honey-comb",
+   "name": "Honey Comb",
+   "source": "Cereal",
+   "wiki": "Honeycomb (cereal)"
+  },
+  "b": {
+   "slug": "corn-pops",
+   "name": "Corn Pops",
+   "source": "Cereal",
+   "wiki": "Corn Pops"
+  }
+ },
+ {
+  "episode": 8,
+  "round": 4,
+  "hint": "wear gloves",
+  "a": {
+   "slug": "a-minion",
+   "name": "A Minion",
+   "source": "Despicable Me",
+   "wiki": "Minions (franchise)"
+  },
+  "b": {
+   "slug": "swiper",
+   "name": "Swiper",
+   "source": "Dora the Explorer",
+   "wiki": "Dora the Explorer"
+  }
+ },
+ {
+  "episode": 9,
+  "round": 2,
+  "hint": "are purple",
+  "a": {
+   "slug": "william-afton",
+   "name": "William Afton",
+   "source": "Five Nights at Freddy's",
+   "wiki": "Five Nights at Freddy's"
+  },
+  "b": {
+   "slug": "purple-crewmate",
+   "name": "Purple Crewmate",
+   "source": "Among Us",
+   "wiki": "Among Us"
+  }
+ },
+ {
+  "episode": 9,
+  "round": 3,
+  "hint": "wear a suit and tie",
+  "a": {
+   "slug": "diane-foxington",
+   "name": "Diane Foxington",
+   "source": "The Bad Guys",
+   "wiki": "The Bad Guys (film)"
+  },
+  "b": {
+   "slug": "cecil-stedman",
+   "name": "Cecil Stedman",
+   "source": "Invincible",
+   "wiki": "Invincible (TV series)"
+  }
+ },
+ {
+  "episode": 9,
+  "round": 4,
+  "hint": "don't have a nose",
+  "a": {
+   "slug": "abe-sapien",
+   "name": "Abe Sapien",
+   "source": "Hellboy",
+   "wiki": "Abe Sapien"
+  },
+  "b": {
+   "slug": "toad",
+   "name": "Toad",
+   "source": "Super Mario",
+   "wiki": "Toad (Nintendo)"
+  }
+ },
+ {
+  "episode": 10,
+  "round": 1,
+  "hint": "have a mustache",
+  "a": {
+   "slug": "sportacus",
+   "name": "Sportacus",
+   "source": "LazyTown",
+   "wiki": "LazyTown"
+  },
+  "b": {
+   "slug": "mr-potato-head",
+   "name": "Mr. Potato Head",
+   "source": "Toy Story",
+   "wiki": "Mr. Potato Head"
+  }
+ },
+ {
+  "episode": 10,
+  "round": 2,
+  "hint": "are really smart",
+  "a": {
+   "slug": "velma-dinkley",
+   "name": "Velma Dinkley",
+   "source": "Scooby-Doo",
+   "wiki": "Velma Dinkley"
+  },
+  "b": {
+   "slug": "albert-einstein",
+   "name": "Albert Einstein",
+   "source": "Real person",
+   "wiki": "Albert Einstein"
+  }
+ },
+ {
+  "episode": 10,
+  "round": 3,
+  "hint": "are crime fighters",
+  "a": {
+   "slug": "robocop",
+   "name": "RoboCop",
+   "source": "",
+   "wiki": "RoboCop (character)"
+  },
+  "b": {
+   "slug": "chase",
+   "name": "Chase",
+   "source": "PAW Patrol",
+   "wiki": "Paw Patrol"
+  }
+ },
+ {
+  "episode": 10,
+  "round": 4,
+  "hint": "are racers",
+  "a": {
+   "slug": "mario",
+   "name": "Mario",
+   "source": "Super Mario",
+   "wiki": "Mario"
+  },
+  "b": {
+   "slug": "agnes-tachyon",
+   "name": "Agnes Tachyon",
+   "source": "Uma Musume",
+   "wiki": "Uma Musume Pretty Derby"
+  }
+ },
+ {
+  "episode": 11,
+  "round": 1,
+  "hint": "are babies",
+  "a": {
+   "slug": "sun-baby",
+   "name": "Sun Baby",
+   "source": "Teletubbies",
+   "wiki": "Teletubbies"
+  },
+  "b": {
+   "slug": "togepi",
+   "name": "Togepi",
+   "source": "Pok\u00e9mon",
+   "wiki": "Togepi"
+  }
+ },
+ {
+  "episode": 11,
+  "round": 2,
+  "hint": "have names that start with the letter A",
+  "a": {
+   "slug": "agumon",
+   "name": "Agumon",
+   "source": "Digimon",
+   "wiki": "Agumon"
+  },
+  "b": {
+   "slug": "aiai",
+   "name": "AiAi",
+   "source": "Super Monkey Ball",
+   "wiki": "Super Monkey Ball"
+  }
+ },
+ {
+  "episode": 11,
+  "round": 3,
+  "hint": "are red",
+  "a": {
+   "slug": "red-ranger",
+   "name": "Red Ranger",
+   "source": "Power Rangers",
+   "wiki": "Power Rangers"
+  },
+  "b": {
+   "slug": "allan",
+   "name": "Allan",
+   "source": "Smiling Friends",
+   "wiki": "Smiling Friends"
+  }
+ },
+ {
+  "episode": 11,
+  "round": 4,
+  "hint": "can transform",
+  "a": {
+   "slug": "ben-tennyson",
+   "name": "Ben Tennyson",
+   "source": "Ben 10",
+   "wiki": "Ben 10"
+  },
+  "b": {
+   "slug": "eren-yeager",
+   "name": "Eren Yeager",
+   "source": "Attack on Titan",
+   "wiki": "Eren Yeager"
+  }
+ },
+ {
+  "episode": 12,
+  "round": 1,
+  "hint": "are superheroes",
+  "a": {
+   "slug": "genos",
+   "name": "Genos",
+   "source": "One-Punch Man",
+   "wiki": "One-Punch Man"
+  },
+  "b": {
+   "slug": "the-powerpuff-girls",
+   "name": "The Powerpuff Girls",
+   "source": "",
+   "wiki": "The Powerpuff Girls"
+  }
+ },
+ {
+  "episode": 12,
+  "round": 2,
+  "hint": "are siblings of the main protagonist",
+  "a": {
+   "slug": "tadashi-hamada",
+   "name": "Tadashi Hamada",
+   "source": "Big Hero 6",
+   "wiki": "Big Hero 6 (film)"
+  },
+  "b": {
+   "slug": "dil-pickles",
+   "name": "Dil Pickles",
+   "source": "Rugrats",
+   "wiki": "Rugrats"
+  }
+ },
+ {
+  "episode": 12,
+  "round": 3,
+  "hint": "have names that are nouns",
+  "a": {
+   "slug": "bastion",
+   "name": "Bastion",
+   "source": "Overwatch",
+   "wiki": "Overwatch (video game)"
+  },
+  "b": {
+   "slug": "cloud-strife",
+   "name": "Cloud Strife",
+   "source": "Final Fantasy VII",
+   "wiki": "Cloud Strife"
+  }
+ },
+ {
+  "episode": 12,
+  "round": 4,
+  "hint": "are bald",
+  "a": {
+   "slug": "pops",
+   "name": "Pops",
+   "source": "Regular Show",
+   "wiki": "Regular Show"
+  },
+  "b": {
+   "slug": "caillou",
+   "name": "Caillou",
+   "source": "",
+   "wiki": "Caillou"
+  }
+ },
+ {
+  "episode": 13,
+  "round": 1,
+  "hint": "can sing",
+  "a": {
+   "slug": "alvin",
+   "name": "Alvin",
+   "source": "Alvin and the Chipmunks",
+   "wiki": "Alvin and the Chipmunks"
+  },
+  "b": {
+   "slug": "the-once-ler",
+   "name": "The Once-ler",
+   "source": "The Lorax",
+   "wiki": "The Lorax (film)"
+  }
+ },
+ {
+  "episode": 13,
+  "round": 2,
+  "hint": "are food mascots",
+  "a": {
+   "slug": "lefty-the-helping-hand",
+   "name": "Lefty the Helping Hand",
+   "source": "Hamburger Helper",
+   "wiki": "Hamburger Helper"
+  },
+  "b": {
+   "slug": "happy-star",
+   "name": "Happy Star",
+   "source": "Carl's Jr.",
+   "wiki": "Carl's Jr."
+  }
+ },
+ {
+  "episode": 13,
+  "round": 3,
+  "hint": "are video game enemies",
+  "a": {
+   "slug": "pac-man-ghost",
+   "name": "Pac-Man ghost",
+   "source": "Pac-Man",
+   "wiki": "Pac-Man"
+  },
+  "b": {
+   "slug": "brute",
+   "name": "Brute",
+   "source": "Halo",
+   "wiki": "Halo (franchise)"
+  }
+ },
+ {
+  "episode": 13,
+  "round": 4,
+  "hint": "are dogs",
+  "a": {
+   "slug": "gromit",
+   "name": "Gromit",
+   "source": "Wallace & Gromit",
+   "wiki": "Gromit (Wallace & Gromit)"
+  },
+  "b": {
+   "slug": "goddard",
+   "name": "Goddard",
+   "source": "Jimmy Neutron",
+   "wiki": "The Adventures of Jimmy Neutron: Boy Genius"
+  }
+ },
+ {
+  "episode": 14,
+  "round": 1,
+  "hint": "are cartoon villains",
+  "a": {
+   "slug": "vlad-plasmius",
+   "name": "Vlad Plasmius",
+   "source": "Danny Phantom",
+   "wiki": "Danny Phantom"
+  },
+  "b": {
+   "slug": "aku",
+   "name": "Aku",
+   "source": "Samurai Jack",
+   "wiki": "Samurai Jack"
+  }
+ },
+ {
+  "episode": 14,
+  "round": 2,
+  "hint": "have the word 'man' in their name",
+  "a": {
+   "slug": "mandark",
+   "name": "Mandark",
+   "source": "Dexter's Laboratory",
+   "wiki": "Dexter's Laboratory"
+  },
+  "b": {
+   "slug": "gary-oldman",
+   "name": "Gary Oldman",
+   "source": "Actor",
+   "wiki": "Gary Oldman"
+  }
+ },
+ {
+  "episode": 14,
+  "round": 3,
+  "hint": "are a squad",
+  "a": {
+   "slug": "squirtle-squad",
+   "name": "Squirtle Squad",
+   "source": "Pok\u00e9mon",
+   "wiki": "Squirtle"
+  },
+  "b": {
+   "slug": "the-wiggles",
+   "name": "The Wiggles",
+   "source": "",
+   "wiki": "The Wiggles"
+  }
+ },
+ {
+  "episode": 14,
+  "round": 4,
+  "hint": "wear glasses",
+  "a": {
+   "slug": "mandark",
+   "name": "Mandark",
+   "source": "Dexter's Laboratory",
+   "wiki": "Dexter's Laboratory"
+  },
+  "b": {
+   "slug": "ms-brown",
+   "name": "Ms. Brown",
+   "source": "M&M's",
+   "wiki": "M&M's"
+  }
+ },
+ {
+  "episode": 15,
+  "round": 1,
+  "hint": "can't speak English",
+  "a": {
+   "slug": "chewbacca",
+   "name": "Chewbacca",
+   "source": "Star Wars",
+   "wiki": "Chewbacca"
+  },
+  "b": {
+   "slug": "glep",
+   "name": "Glep",
+   "source": "Smiling Friends",
+   "wiki": "Smiling Friends"
+  }
+ },
+ {
+  "episode": 15,
+  "round": 2,
+  "hint": "are from SpongeBob SquarePants",
+  "a": {
+   "slug": "bubble-bass",
+   "name": "Bubble Bass",
+   "source": "SpongeBob SquarePants",
+   "wiki": "List of SpongeBob SquarePants characters"
+  },
+  "b": {
+   "slug": "squilliam-fancyson",
+   "name": "Squilliam Fancyson",
+   "source": "SpongeBob SquarePants",
+   "wiki": "List of SpongeBob SquarePants characters"
+  }
+ },
+ {
+  "episode": 15,
+  "round": 3,
+  "hint": "are blue",
+  "a": {
+   "slug": "huggy-wuggy",
+   "name": "Huggy Wuggy",
+   "source": "Poppy Playtime",
+   "wiki": "Poppy Playtime"
+  },
+  "b": {
+   "slug": "flick",
+   "name": "Flick",
+   "source": "A Bug's Life",
+   "wiki": "A Bug's Life"
+  }
+ },
+ {
+  "episode": 16,
+  "round": 1,
+  "hint": "are secret agents",
+  "a": {
+   "slug": "mr-bean",
+   "name": "Mr. Bean",
+   "source": "",
+   "wiki": "Mr. Bean"
+  },
+  "b": {
+   "slug": "kim-possible",
+   "name": "Kim Possible",
+   "source": "",
+   "wiki": "Kim Possible"
+  }
+ },
+ {
+  "episode": 16,
+  "round": 2,
+  "hint": "are round",
+  "a": {
+   "slug": "meatwad",
+   "name": "Meatwad",
+   "source": "Aqua Teen Hunger Force",
+   "wiki": "Aqua Teen Hunger Force"
+  },
+  "b": {
+   "slug": "red",
+   "name": "Red",
+   "source": "Angry Birds",
+   "wiki": "Angry Birds (video game)"
+  }
+ },
+ {
+  "episode": 16,
+  "round": 3,
+  "hint": "are from SpongeBob SquarePants",
+  "a": {
+   "slug": "bubble-buddy",
+   "name": "Bubble Buddy",
+   "source": "SpongeBob SquarePants",
+   "wiki": "List of SpongeBob SquarePants characters"
+  },
+  "b": {
+   "slug": "sea-bear",
+   "name": "Sea Bear",
+   "source": "SpongeBob SquarePants",
+   "wiki": "List of SpongeBob SquarePants characters"
+  }
+ },
+ {
+  "episode": 16,
+  "round": 4,
+  "hint": "are birds",
+  "a": {
+   "slug": "ginger",
+   "name": "Ginger",
+   "source": "Chicken Run",
+   "wiki": "Chicken Run"
+  },
+  "b": {
+   "slug": "mr-owl",
+   "name": "Mr. Owl",
+   "source": "Tootsie Pop",
+   "wiki": "Tootsie Pop"
+  }
+ },
+ {
+  "episode": 17,
+  "round": 1,
+  "hint": "have skins in Fortnite",
+  "a": {
+   "slug": "paul-atreides",
+   "name": "Paul Atreides",
+   "source": "Dune",
+   "wiki": "Paul Atreides"
+  },
+  "b": {
+   "slug": "edward-scissorhands",
+   "name": "Edward Scissorhands",
+   "source": "",
+   "wiki": "Edward Scissorhands"
+  }
+ },
+ {
+  "episode": 17,
+  "round": 2,
+  "hint": "have the same first name",
+  "a": {
+   "slug": "jimmy",
+   "name": "Jimmy",
+   "source": "Ed, Edd n Eddy",
+   "wiki": "Ed, Edd n Eddy"
+  },
+  "b": {
+   "slug": "mrbeast",
+   "name": "MrBeast",
+   "source": "YouTuber",
+   "wiki": "MrBeast"
+  }
+ },
+ {
+  "episode": 17,
+  "round": 3,
+  "hint": "are enemies from a video game",
+  "a": {
+   "slug": "mr-x",
+   "name": "Mr. X",
+   "source": "Resident Evil",
+   "wiki": "Tyrant (Resident Evil)"
+  },
+  "b": {
+   "slug": "glados",
+   "name": "GLaDOS",
+   "source": "Portal",
+   "wiki": "GLaDOS"
+  }
+ },
+ {
+  "episode": 17,
+  "round": 4,
+  "hint": "are grocery store food mascots",
+  "a": {
+   "slug": "gerber-baby",
+   "name": "Gerber Baby",
+   "source": "Gerber",
+   "wiki": "Gerber Products Company"
+  },
+  "b": {
+   "slug": "sailor-jack",
+   "name": "Sailor Jack",
+   "source": "Cracker Jack",
+   "wiki": "Cracker Jack"
+  }
+ },
+ {
+  "episode": 18,
+  "round": 2,
+  "hint": "are talking inanimate objects",
+  "a": {
+   "slug": "the-sorting-hat",
+   "name": "The Sorting Hat",
+   "source": "Harry Potter",
+   "wiki": "Sorting Hat"
+  },
+  "b": {
+   "slug": "backpack",
+   "name": "Backpack",
+   "source": "Dora the Explorer",
+   "wiki": "Dora the Explorer"
+  }
+ },
+ {
+  "episode": 18,
+  "round": 3,
+  "hint": "are actors who have played Alfred Pennyworth",
+  "a": {
+   "slug": "jeremy-irons",
+   "name": "Jeremy Irons",
+   "source": "Actor",
+   "wiki": "Jeremy Irons"
+  },
+  "b": {
+   "slug": "andy-serkis",
+   "name": "Andy Serkis",
+   "source": "Actor",
+   "wiki": "Andy Serkis"
+  }
+ },
+ {
+  "episode": 18,
+  "round": 4,
+  "hint": "are grandparents",
+  "a": {
+   "slug": "grandpa-muto",
+   "name": "Grandpa Muto",
+   "source": "Yu-Gi-Oh!",
+   "wiki": "Yu-Gi-Oh!"
+  },
+  "b": {
+   "slug": "joseph-joestar",
+   "name": "Joseph Joestar",
+   "source": "JoJo's Bizarre Adventure",
+   "wiki": "Joseph Joestar"
+  }
+ },
+ {
+  "episode": 19,
+  "round": 1,
+  "hint": "have super strength",
+  "a": {
+   "slug": "popeye",
+   "name": "Popeye",
+   "source": "",
+   "wiki": "Popeye"
+  },
+  "b": {
+   "slug": "krypto",
+   "name": "Krypto",
+   "source": "DC Comics",
+   "wiki": "Krypto"
+  }
+ },
+ {
+  "episode": 19,
+  "round": 2,
+  "hint": "are evil",
+  "a": {
+   "slug": "satan",
+   "name": "Satan",
+   "source": "The Bible",
+   "wiki": "Satan"
+  },
+  "b": {
+   "slug": "evil-morty",
+   "name": "Evil Morty",
+   "source": "Rick and Morty",
+   "wiki": "Rick and Morty"
+  }
+ },
+ {
+  "episode": 19,
+  "round": 3,
+  "hint": "can be used as weapons",
+  "a": {
+   "slug": "megatron",
+   "name": "Megatron",
+   "source": "Transformers",
+   "wiki": "Megatron"
+  },
+  "b": {
+   "slug": "pikmin",
+   "name": "Pikmin",
+   "source": "",
+   "wiki": "Pikmin"
+  }
+ },
+ {
+  "episode": 19,
+  "round": 4,
+  "hint": "float",
+  "a": {
+   "slug": "charles-xavier",
+   "name": "Charles Xavier",
+   "source": "X-Men",
+   "wiki": "Professor X"
+  },
+  "b": {
+   "slug": "baron-vladimir-harkonnen",
+   "name": "Baron Vladimir Harkonnen",
+   "source": "Dune",
+   "wiki": "Vladimir Harkonnen"
+  }
+ },
+ {
+  "episode": 20,
+  "round": 1,
+  "hint": "can't do math",
+  "a": {
+   "slug": "tarzan",
+   "name": "Tarzan",
+   "source": "",
+   "wiki": "Tarzan"
+  },
+  "b": {
+   "slug": "plank",
+   "name": "Plank",
+   "source": "Ed, Edd n Eddy",
+   "wiki": "Ed, Edd n Eddy"
+  }
+ },
+ {
+  "episode": 20,
+  "round": 2,
+  "hint": "are musicians",
+  "a": {
+   "slug": "metro-man",
+   "name": "Metro Man",
+   "source": "Megamind",
+   "wiki": "Megamind"
+  },
+  "b": {
+   "slug": "lisa-simpson",
+   "name": "Lisa Simpson",
+   "source": "The Simpsons",
+   "wiki": "Lisa Simpson"
+  }
+ },
+ {
+  "episode": 20,
+  "round": 3,
+  "hint": "can double jump",
+  "a": {
+   "slug": "genji",
+   "name": "Genji",
+   "source": "Overwatch",
+   "wiki": "Overwatch (video game)"
+  },
+  "b": {
+   "slug": "scout",
+   "name": "Scout",
+   "source": "Team Fortress 2",
+   "wiki": "Team Fortress 2"
+  }
+ },
+ {
+  "episode": 20,
+  "round": 4,
+  "hint": "have no bones",
+  "a": {
+   "slug": "chaos",
+   "name": "Chaos",
+   "source": "Sonic the Hedgehog",
+   "wiki": "Chaos (Sonic the Hedgehog)"
+  },
+  "b": {
+   "slug": "general-jelly-jiggler",
+   "name": "General Jelly Jiggler",
+   "source": "Bobobo-bo Bo-bobo",
+   "wiki": "Bobobo-bo Bo-bobo"
+  }
+ },
+ {
+  "episode": 21,
+  "round": 1,
+  "hint": "are teachers",
+  "a": {
+   "slug": "kakashi-hatake",
+   "name": "Kakashi Hatake",
+   "source": "Naruto",
+   "wiki": "Kakashi Hatake"
+  },
+  "b": {
+   "slug": "walter-white",
+   "name": "Walter White",
+   "source": "Breaking Bad",
+   "wiki": "Walter White (Breaking Bad)"
+  }
+ },
+ {
+  "episode": 21,
+  "round": 2,
+  "hint": "have the same first name",
+  "a": {
+   "slug": "john-constantine",
+   "name": "John Constantine",
+   "source": "DC Comics",
+   "wiki": "John Constantine"
+  },
+  "b": {
+   "slug": "jigsaw",
+   "name": "Jigsaw",
+   "source": "Saw",
+   "wiki": "Jigsaw (Saw character)"
+  }
+ },
+ {
+  "episode": 21,
+  "round": 3,
+  "hint": "are prehistoric",
+  "a": {
+   "slug": "aerodactyl",
+   "name": "Aerodactyl",
+   "source": "Pok\u00e9mon",
+   "wiki": "Aerodactyl"
+  },
+  "b": {
+   "slug": "caveman-spongebob",
+   "name": "Caveman SpongeBob",
+   "source": "SpongeBob SquarePants",
+   "wiki": "SpongeBob SquarePants (character)"
+  }
+ },
+ {
+  "episode": 21,
+  "round": 4,
+  "hint": "are orange",
+  "a": {
+   "slug": "tyrone",
+   "name": "Tyrone",
+   "source": "The Backyardigans",
+   "wiki": "The Backyardigans"
+  },
+  "b": {
+   "slug": "dj-lance-rock",
+   "name": "DJ Lance Rock",
+   "source": "Yo Gabba Gabba!",
+   "wiki": "Yo Gabba Gabba!"
+  }
+ },
+ {
+  "episode": 22,
+  "round": 1,
+  "hint": "have the same voice actor",
+  "a": {
+   "slug": "venom",
+   "name": "Venom",
+   "source": "Marvel",
+   "wiki": "Venom (Marvel Comics character)"
+  },
+  "b": {
+   "slug": "heatblast",
+   "name": "Heatblast",
+   "source": "Ben 10",
+   "wiki": "Ben 10"
+  }
+ },
+ {
+  "episode": 22,
+  "round": 4,
+  "hint": "have a food in their name",
+  "a": {
+   "slug": "dr-eggman",
+   "name": "Dr. Eggman",
+   "source": "Sonic the Hedgehog",
+   "wiki": "Doctor Eggman"
+  },
+  "b": {
+   "slug": "pinkie-pie",
+   "name": "Pinkie Pie",
+   "source": "My Little Pony: Friendship Is Magic",
+   "wiki": "Pinkie Pie"
+  }
+ },
+ {
+  "episode": 23,
+  "round": 1,
+  "hint": "are edible",
+  "a": {
+   "slug": "sour-patch-kids",
+   "name": "Sour Patch Kids",
+   "source": "",
+   "wiki": "Sour Patch Kids"
+  },
+  "b": {
+   "slug": "finn-the-goldfish",
+   "name": "Finn the Goldfish",
+   "source": "Goldfish crackers",
+   "wiki": "Goldfish (cracker)"
+  }
+ },
+ {
+  "episode": 23,
+  "round": 2,
+  "hint": "use guns",
+  "a": {
+   "slug": "joe-swanson",
+   "name": "Joe Swanson",
+   "source": "Family Guy",
+   "wiki": "Joe Swanson"
+  },
+  "b": {
+   "slug": "shadow-the-hedgehog",
+   "name": "Shadow the Hedgehog",
+   "source": "Sonic the Hedgehog",
+   "wiki": "Shadow the Hedgehog"
+  }
+ },
+ {
+  "episode": 23,
+  "round": 3,
+  "hint": "want to kill everyone on Earth",
+  "a": {
+   "slug": "ultron",
+   "name": "Ultron",
+   "source": "Marvel",
+   "wiki": "Ultron"
+  },
+  "b": {
+   "slug": "the-lich",
+   "name": "The Lich",
+   "source": "Adventure Time",
+   "wiki": "Adventure Time"
+  }
+ },
+ {
+  "episode": 23,
+  "round": 4,
+  "hint": "wear the same shirt",
+  "a": {
+   "slug": "glenn-quagmire",
+   "name": "Glenn Quagmire",
+   "source": "Family Guy",
+   "wiki": "Glenn Quagmire"
+  },
+  "b": {
+   "slug": "rango",
+   "name": "Rango",
+   "source": "",
+   "wiki": "Rango (2011 film)"
+  }
+ },
+ {
+  "episode": 24,
+  "round": 1,
+  "hint": "can't swim",
+  "a": {
+   "slug": "thwomp",
+   "name": "Thwomp",
+   "source": "Super Mario",
+   "wiki": "Thwomp"
+  },
+  "b": {
+   "slug": "lightning-mcqueen",
+   "name": "Lightning McQueen",
+   "source": "Cars",
+   "wiki": "Lightning McQueen"
+  }
+ },
+ {
+  "episode": 24,
+  "round": 2,
+  "hint": "don't wear any clothes",
+  "a": {
+   "slug": "elmo",
+   "name": "Elmo",
+   "source": "Sesame Street",
+   "wiki": "Elmo"
+  },
+  "b": {
+   "slug": "gumby",
+   "name": "Gumby",
+   "source": "",
+   "wiki": "Gumby"
+  }
+ },
+ {
+  "episode": 24,
+  "round": 3,
+  "hint": "have a full-time job",
+  "a": {
+   "slug": "homer-simpson",
+   "name": "Homer Simpson",
+   "source": "The Simpsons",
+   "wiki": "Homer Simpson"
+  },
+  "b": {
+   "slug": "bob-the-builder",
+   "name": "Bob the Builder",
+   "source": "",
+   "wiki": "Bob the Builder"
+  }
+ },
+ {
+  "episode": 24,
+  "round": 4,
+  "hint": "are politicians",
+  "a": {
+   "slug": "mayor-of-townsville",
+   "name": "Mayor of Townsville",
+   "source": "The Powerpuff Girls",
+   "wiki": "The Powerpuff Girls"
+  },
+  "b": {
+   "slug": "richard-nixon",
+   "name": "Richard Nixon",
+   "source": "Real person",
+   "wiki": "Richard Nixon"
+  }
+ },
+ {
+  "episode": 25,
+  "round": 1,
+  "hint": "are tiny",
+  "a": {
+   "slug": "heimlich",
+   "name": "Heimlich",
+   "source": "A Bug's Life",
+   "wiki": "A Bug's Life"
+  },
+  "b": {
+   "slug": "stuart-little",
+   "name": "Stuart Little",
+   "source": "",
+   "wiki": "Stuart Little (film)"
+  }
+ },
+ {
+  "episode": 25,
+  "round": 2,
+  "hint": "are from Star Wars",
+  "a": {
+   "slug": "captain-phasma",
+   "name": "Captain Phasma",
+   "source": "Star Wars",
+   "wiki": "Captain Phasma"
+  },
+  "b": {
+   "slug": "k-2so",
+   "name": "K-2SO",
+   "source": "Star Wars",
+   "wiki": "K-2SO"
+  }
+ },
+ {
+  "episode": 25,
+  "round": 3,
+  "hint": "are monsters",
+  "a": {
+   "slug": "the-pale-man",
+   "name": "The Pale Man",
+   "source": "Pan's Labyrinth",
+   "wiki": "Pan's Labyrinth"
+  },
+  "b": {
+   "slug": "brundlefly",
+   "name": "Brundlefly",
+   "source": "The Fly",
+   "wiki": "The Fly (1986 film)"
+  }
+ },
+ {
+  "episode": 25,
+  "round": 4,
+  "hint": "are robots",
+  "a": {
+   "slug": "omnidroid",
+   "name": "Omnidroid",
+   "source": "The Incredibles",
+   "wiki": "The Incredibles"
+  },
+  "b": {
+   "slug": "rolie-polie-olie",
+   "name": "Rolie Polie Olie",
+   "source": "",
+   "wiki": "Rolie Polie Olie"
+  }
+ },
+ {
+  "episode": 26,
+  "round": 1,
+  "hint": "transform from a small scrawny form into a big buff form",
+  "a": {
+   "slug": "all-might",
+   "name": "All Might",
+   "source": "My Hero Academia",
+   "wiki": "All Might"
+  },
+  "b": {
+   "slug": "monster-girl",
+   "name": "Monster Girl",
+   "source": "Invincible",
+   "wiki": "Invincible (TV series)"
+  }
+ },
+ {
+  "episode": 26,
+  "round": 2,
+  "hint": "are video game NPCs",
+  "a": {
+   "slug": "dr-kleiner",
+   "name": "Dr. Kleiner",
+   "source": "Half-Life",
+   "wiki": "Half-Life (video game)"
+  },
+  "b": {
+   "slug": "pianta",
+   "name": "Pianta",
+   "source": "Super Mario Sunshine",
+   "wiki": "Super Mario Sunshine"
+  }
+ },
+ {
+  "episode": 26,
+  "round": 3,
+  "hint": "are anthropomorphic animals",
+  "a": {
+   "slug": "legoshi",
+   "name": "Legoshi",
+   "source": "Beastars",
+   "wiki": "Beastars"
+  },
+  "b": {
+   "slug": "death",
+   "name": "Death",
+   "source": "Puss in Boots: The Last Wish",
+   "wiki": "Puss in Boots: The Last Wish"
+  }
+ },
+ {
+  "episode": 26,
+  "round": 4,
+  "hint": "are beasts",
+  "a": {
+   "slug": "werehog",
+   "name": "Werehog",
+   "source": "Sonic the Hedgehog",
+   "wiki": "Sonic Unleashed"
+  },
+  "b": {
+   "slug": "beast-titan",
+   "name": "Beast Titan",
+   "source": "Attack on Titan",
+   "wiki": "Attack on Titan"
+  }
+ },
+ {
+  "episode": 27,
+  "round": 1,
+  "hint": "are from horror movies",
+  "a": {
+   "slug": "pinhead",
+   "name": "Pinhead",
+   "source": "Hellraiser",
+   "wiki": "Pinhead (Hellraiser)"
+  },
+  "b": {
+   "slug": "black-phillip",
+   "name": "Black Phillip",
+   "source": "The Witch",
+   "wiki": "The Witch (2015 film)"
+  }
+ },
+ {
+  "episode": 27,
+  "round": 2,
+  "hint": "are ghosts",
+  "a": {
+   "slug": "zero",
+   "name": "Zero",
+   "source": "The Nightmare Before Christmas",
+   "wiki": "The Nightmare Before Christmas"
+  },
+  "b": {
+   "slug": "boo-berry",
+   "name": "Boo Berry",
+   "source": "Cereal",
+   "wiki": "Boo Berry"
+  }
+ },
+ {
+  "episode": 27,
+  "round": 3,
+  "hint": "are monsters",
+  "a": {
+   "slug": "the-thing",
+   "name": "The Thing",
+   "source": "",
+   "wiki": "The Thing (1982 film)"
+  },
+  "b": {
+   "slug": "roz",
+   "name": "Roz",
+   "source": "Monsters, Inc.",
+   "wiki": "Monsters, Inc."
+  }
+ },
+ {
+  "episode": 27,
+  "round": 4,
+  "hint": "are aliens",
+  "a": {
+   "slug": "the-engineer",
+   "name": "The Engineer",
+   "source": "Alien / Prometheus",
+   "wiki": "Prometheus (2012 film)"
+  },
+  "b": {
+   "slug": "mark-chang",
+   "name": "Mark Chang",
+   "source": "The Fairly OddParents",
+   "wiki": "List of The Fairly OddParents characters"
+  }
+ },
+ {
+  "episode": 28,
+  "round": 2,
+  "hint": "are superheroes that aren't from DC or Marvel",
+  "a": {
+   "slug": "great-saiyaman",
+   "name": "Great Saiyaman",
+   "source": "Dragon Ball",
+   "wiki": "Gohan"
+  },
+  "b": {
+   "slug": "the-tick",
+   "name": "The Tick",
+   "source": "",
+   "wiki": "The Tick"
+  }
+ },
+ {
+  "episode": 28,
+  "round": 3,
+  "hint": "are pink",
+  "a": {
+   "slug": "lavagirl",
+   "name": "Lavagirl",
+   "source": "Sharkboy and Lavagirl",
+   "wiki": "The Adventures of Sharkboy and Lavagirl"
+  },
+  "b": {
+   "slug": "tickety-tock",
+   "name": "Tickety Tock",
+   "source": "Blue's Clues",
+   "wiki": "Blue's Clues"
+  }
+ },
+ {
+  "episode": 28,
+  "round": 4,
+  "hint": "take no fall damage",
+  "a": {
+   "slug": "chell",
+   "name": "Chell",
+   "source": "Portal",
+   "wiki": "Chell"
+  },
+  "b": {
+   "slug": "fall-guy",
+   "name": "Fall Guy",
+   "source": "Fall Guys",
+   "wiki": "Fall Guys"
+  }
+ },
+ {
+  "episode": 29,
+  "round": 1,
+  "hint": "are from Rick and Morty",
+  "a": {
+   "slug": "million-ants",
+   "name": "Million Ants",
+   "source": "Rick and Morty",
+   "wiki": "List of Rick and Morty characters"
+  },
+  "b": {
+   "slug": "glootie",
+   "name": "Glootie",
+   "source": "Rick and Morty",
+   "wiki": "List of Rick and Morty characters"
+  }
+ },
+ {
+  "episode": 29,
+  "round": 2,
+  "hint": "are made up of smaller parts",
+  "a": {
+   "slug": "voltron",
+   "name": "Voltron",
+   "source": "",
+   "wiki": "Voltron"
+  },
+  "b": {
+   "slug": "exodia",
+   "name": "Exodia",
+   "source": "Yu-Gi-Oh!",
+   "wiki": "Yu-Gi-Oh! Duel Monsters"
+  }
+ },
+ {
+  "episode": 29,
+  "round": 3,
+  "hint": "are superhero sidekicks",
+  "a": {
+   "slug": "barnacle-boy",
+   "name": "Barnacle Boy",
+   "source": "SpongeBob SquarePants",
+   "wiki": "Mermaid Man and Barnacle Boy"
+  },
+  "b": {
+   "slug": "speedy",
+   "name": "Speedy",
+   "source": "Teen Titans",
+   "wiki": "Roy Harper (character)"
+  }
+ },
+ {
+  "episode": 29,
+  "round": 4,
+  "hint": "have the same voice actor",
+  "a": {
+   "slug": "tenzin",
+   "name": "Tenzin",
+   "source": "The Legend of Korra",
+   "wiki": "List of The Legend of Korra characters"
+  },
+  "b": {
+   "slug": "yellow-m-m",
+   "name": "Yellow M&M",
+   "source": "M&M's",
+   "wiki": "M&M's"
+  }
+ },
+ {
+  "episode": 30,
+  "round": 1,
+  "hint": "are from DreamWorks",
+  "a": {
+   "slug": "jack-frost",
+   "name": "Jack Frost",
+   "source": "Rise of the Guardians",
+   "wiki": "Rise of the Guardians"
+  },
+  "b": {
+   "slug": "b-o-b",
+   "name": "B.O.B.",
+   "source": "Monsters vs. Aliens",
+   "wiki": "Monsters vs. Aliens"
+  }
+ },
+ {
+  "episode": 30,
+  "round": 2,
+  "hint": "are bears",
+  "a": {
+   "slug": "tibbers",
+   "name": "Tibbers",
+   "source": "League of Legends",
+   "wiki": "League of Legends"
+  },
+  "b": {
+   "slug": "gummy-bear",
+   "name": "Gummy Bear",
+   "source": "The Gummy Bear Song",
+   "wiki": "Gummib\u00e4r"
+  }
+ },
+ {
+  "episode": 30,
+  "round": 3,
+  "hint": "wear a cape",
+  "a": {
+   "slug": "lando-calrissian",
+   "name": "Lando Calrissian",
+   "source": "Star Wars",
+   "wiki": "Lando Calrissian"
+  },
+  "b": {
+   "slug": "m-bison",
+   "name": "M. Bison",
+   "source": "Street Fighter",
+   "wiki": "M. Bison"
+  }
+ },
+ {
+  "episode": 30,
+  "round": 4,
+  "hint": "wear a hat",
+  "a": {
+   "slug": "cap-n-crunch",
+   "name": "Cap'n Crunch",
+   "source": "Cereal",
+   "wiki": "Cap'n Crunch"
+  },
+  "b": {
+   "slug": "the-ghoul",
+   "name": "The Ghoul",
+   "source": "Fallout",
+   "wiki": "Fallout (American TV series)"
+  }
+ },
+ {
+  "episode": 31,
+  "round": 1,
+  "hint": "have catchphrases",
+  "a": {
+   "slug": "courage",
+   "name": "Courage",
+   "source": "Courage the Cowardly Dog",
+   "wiki": "Courage the Cowardly Dog"
+  },
+  "b": {
+   "slug": "daphne-blake",
+   "name": "Daphne Blake",
+   "source": "Scooby-Doo",
+   "wiki": "Daphne Blake"
+  }
+ },
+ {
+  "episode": 31,
+  "round": 2,
+  "hint": "have stretchy powers",
+  "a": {
+   "slug": "patrick-star",
+   "name": "Patrick Star",
+   "source": "SpongeBob SquarePants",
+   "wiki": "Patrick Star"
+  },
+  "b": {
+   "slug": "cake",
+   "name": "Cake",
+   "source": "Adventure Time",
+   "wiki": "Cake the Cat"
+  }
+ },
+ {
+  "episode": 31,
+  "round": 3,
+  "hint": "don't speak",
+  "a": {
+   "slug": "scrat",
+   "name": "Scrat",
+   "source": "Ice Age",
+   "wiki": "Scrat"
+  },
+  "b": {
+   "slug": "slender-man",
+   "name": "Slender Man",
+   "source": "Creepypasta",
+   "wiki": "Slender Man"
+  }
+ },
+ {
+  "episode": 31,
+  "round": 4,
+  "hint": "look like us if you squint",
+  "a": {
+   "slug": "cruella-de-vil",
+   "name": "Cruella de Vil",
+   "source": "101 Dalmatians",
+   "wiki": "Cruella de Vil"
+  },
+  "b": {
+   "slug": "milo-thatch",
+   "name": "Milo Thatch",
+   "source": "Atlantis: The Lost Empire",
+   "wiki": "Atlantis: The Lost Empire"
+  }
+ },
+ {
+  "episode": 32,
+  "round": 1,
+  "hint": "wear disguises",
+  "a": {
+   "slug": "team-rocket",
+   "name": "Team Rocket",
+   "source": "Pok\u00e9mon",
+   "wiki": "Team Rocket"
+  },
+  "b": {
+   "slug": "robbie-rotten",
+   "name": "Robbie Rotten",
+   "source": "LazyTown",
+   "wiki": "LazyTown"
+  }
+ },
+ {
+  "episode": 32,
+  "round": 2,
+  "hint": "are old ladies",
+  "a": {
+   "slug": "maz-kanata",
+   "name": "Maz Kanata",
+   "source": "Star Wars",
+   "wiki": "Maz Kanata"
+  },
+  "b": {
+   "slug": "madame-foster",
+   "name": "Madame Foster",
+   "source": "Foster's Home for Imaginary Friends",
+   "wiki": "Foster's Home for Imaginary Friends"
+  }
+ },
+ {
+  "episode": 32,
+  "round": 3,
+  "hint": "have scars on their face",
+  "a": {
+   "slug": "nick-fury",
+   "name": "Nick Fury",
+   "source": "Marvel",
+   "wiki": "Nick Fury"
+  },
+  "b": {
+   "slug": "dr-evil",
+   "name": "Dr. Evil",
+   "source": "Austin Powers",
+   "wiki": "Dr. Evil"
+  }
+ },
+ {
+  "episode": 32,
+  "round": 4,
+  "hint": "are famous animals",
+  "a": {
+   "slug": "grumpy-cat",
+   "name": "Grumpy Cat",
+   "source": "Internet meme",
+   "wiki": "Grumpy Cat"
+  },
+  "b": {
+   "slug": "punch-the-monkey",
+   "name": "Punch the monkey",
+   "source": "Ichikawa City Zoo",
+   "wiki": "Punch (macaque)"
+  }
+ }
+]
