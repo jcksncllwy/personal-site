@@ -783,8 +783,9 @@ export const BEST_IN_JEST = {
   {
    "hint": "are secret agents",
    "a": {
-    "name": "Mr. Bean",
-    "img": "img/mr-bean.webp"
+    "name": "Johnny English",
+    "source": "Johnny English",
+    "img": "img/johnny-english.webp"
    },
    "b": {
     "name": "Kim Possible",
@@ -1566,9 +1567,9 @@ export const BEST_IN_JEST = {
   {
    "hint": "have stretchy powers",
    "a": {
-    "name": "Patrick Star",
+    "name": "The Elastic Waistband",
     "source": "SpongeBob SquarePants",
-    "img": "img/patrick-star.webp"
+    "img": "img/elastic-waistband.webp"
    },
    "b": {
     "name": "Cake",
@@ -1588,20 +1589,6 @@ export const BEST_IN_JEST = {
     "name": "Slender Man",
     "source": "Creepypasta",
     "img": "img/slender-man.webp"
-   },
-   "ep": 31
-  },
-  {
-   "hint": "look like us if you squint",
-   "a": {
-    "name": "Cruella de Vil",
-    "source": "101 Dalmatians",
-    "img": "img/cruella-de-vil.webp"
-   },
-   "b": {
-    "name": "Milo Thatch",
-    "source": "Atlantis: The Lost Empire",
-    "img": "img/milo-thatch.webp"
    },
    "ep": 31
   },

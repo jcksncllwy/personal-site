@@ -956,10 +956,9 @@
   "round": 1,
   "hint": "are secret agents",
   "a": {
-   "slug": "mr-bean",
-   "name": "Mr. Bean",
-   "source": "",
-   "wiki": "Mr. Bean"
+   "slug": "johnny-english",
+   "name": "Johnny English",
+   "source": "Johnny English"
   },
   "b": {
    "slug": "kim-possible",
@@ -1925,10 +1924,9 @@
   "round": 2,
   "hint": "have stretchy powers",
   "a": {
-   "slug": "patrick-star",
-   "name": "Patrick Star",
-   "source": "SpongeBob SquarePants",
-   "wiki": "Patrick Star"
+   "slug": "elastic-waistband",
+   "name": "The Elastic Waistband",
+   "source": "SpongeBob SquarePants"
   },
   "b": {
    "slug": "cake",
@@ -1952,23 +1950,6 @@
    "name": "Slender Man",
    "source": "Creepypasta",
    "wiki": "Slender Man"
-  }
- },
- {
-  "episode": 31,
-  "round": 4,
-  "hint": "look like us if you squint",
-  "a": {
-   "slug": "cruella-de-vil",
-   "name": "Cruella de Vil",
-   "source": "101 Dalmatians",
-   "wiki": "Cruella de Vil"
-  },
-  "b": {
-   "slug": "milo-thatch",
-   "name": "Milo Thatch",
-   "source": "Atlantis: The Lost Empire",
-   "wiki": "Atlantis: The Lost Empire"
   }
  },
  {

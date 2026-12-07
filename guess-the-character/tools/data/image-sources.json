@@ -254,11 +254,6 @@
   "quality": "ok",
   "note": "Axel F cover, text overlay"
  },
- "cruella-de-vil": {
-  "url": "https://upload.wikimedia.org/wikipedia/en/6/64/Cruella_de_Vil.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
-  "quality": "great",
-  "note": "Cruella animated render"
- },
  "daphne-blake": {
   "url": "https://upload.wikimedia.org/wikipedia/en/1/1d/Daphne_Blake.png",
   "quality": "great",
@@ -313,6 +308,11 @@
   "url": "https://upload.wikimedia.org/wikipedia/en/3/3b/Edwardscissorhandsposter.JPG?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=original",
   "quality": "great",
   "note": "manual fix: character close-up"
+ },
+ "elastic-waistband": {
+  "url": "https://static.wikia.nocookie.net/spongebob/images/e/e3/Mermaid_Man_and_Barnacle_Boy_V_155.png/revision/latest",
+  "quality": "great",
+  "note": "Patrick stretching in costume, 'Mermaid Man and Barnacle Boy V'"
  },
  "elmo": {
   "url": "https://static.wikia.nocookie.net/muppet/images/a/ac/Elmo.jpg/revision/latest",
@@ -564,6 +564,11 @@
   "quality": "great",
   "note": "Constantine comic cover trench coat"
  },
+ "johnny-english": {
+  "url": "https://static.wikia.nocookie.net/johnnyenglish/images/4/45/Johnny_English_%28Original%29_-_Profile.jpg/revision/latest",
+  "quality": "great",
+  "note": "Rowan Atkinson as Johnny English, close-up"
+ },
  "jollibee": {
   "url": "https://thumb.wikimedia.org/wikipedia/en/thumb/8/84/Jollibee_2011_logo.svg/330px-Jollibee_2011_logo.svg.png?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail",
   "quality": "great",
@@ -714,20 +719,10 @@
   "quality": "ok",
   "note": "dark show still"
  },
- "milo-thatch": {
-  "url": "https://static.wikia.nocookie.net/disney/images/4/40/Profile_-_Milo_Thatch.png/revision/latest",
-  "quality": "great",
-  "note": "Milo closeup"
- },
  "monster-girl": {
   "url": "https://static.wikia.nocookie.net/amazon-invincible/images/2/29/Amanda.png/revision/latest",
   "quality": "ok",
   "note": "Monster Girl (Amber) art"
- },
- "mr-bean": {
-  "url": "https://static.wikia.nocookie.net/mrbean/images/4/4b/Mr_beans_holiday_ver2.jpg/revision/latest",
-  "quality": "great",
-  "note": "Mr. Bean face"
  },
  "mr-krabs": {
   "url": "https://static.wikia.nocookie.net/spongebob/images/7/7f/Eugene_Krabs.png/revision/latest",
@@ -788,11 +783,6 @@
   "url": "https://static.wikia.nocookie.net/pacman/images/0/03/Img_blinky_02.png/revision/latest",
   "quality": "ok",
   "note": "stylized red ghost with gloves"
- },
- "patrick-star": {
-  "url": "https://static.wikia.nocookie.net/spongebob/images/5/5f/Patrick_stock_art_%28oil_painted%29.png/revision/latest",
-  "quality": "great",
-  "note": "Patrick stock art"
  },
  "paul-atreides": {
   "url": "https://upload.wikimedia.org/wikipedia/en/f/ff/Timoth%C3%A9e_Chalamet_as_Paul_Atreides_%28Dune_2021%29.jpg?utm_source=en.wikipedia.org&utm_campaign=api&utm_content=thumbnail_unscaled",
