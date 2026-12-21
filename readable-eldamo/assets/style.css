@@ -1,10 +1,10 @@
 /* Readable Eldamo — see typography-spec.md. Tokens first, then components. */
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Regular.woff2) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Italic.woff2) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Bold.woff2) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-BoldItalic.woff2) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Regular.woff2?v=89312d4de4) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Italic.woff2?v=89312d4de4) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Bold.woff2?v=89312d4de4) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-BoldItalic.woff2?v=89312d4de4) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 /* block: with swap, readers would see fallback junk for CSUR code points */
-@font-face { font-family: "Tengwar Keys"; src: url(fonts/TengwarKeys-subset.woff2) format("woff2"); font-display: block; }
+@font-face { font-family: "Tengwar Keys"; src: url(fonts/TengwarKeys-subset.woff2?v=89312d4de4) format("woff2"); font-display: block; }
 
 :root {
   color-scheme: light dark;
