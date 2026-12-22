@@ -1,10 +1,10 @@
 /* Readable Eldamo — see typography-spec.md. Tokens first, then components. */
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Regular.woff2?v=89312d4de4) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Italic.woff2?v=89312d4de4) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Bold.woff2?v=89312d4de4) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
-@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-BoldItalic.woff2?v=89312d4de4) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Regular.woff2?v=bd86c69e12) format("woff2"); font-weight: 400; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Italic.woff2?v=bd86c69e12) format("woff2"); font-weight: 400; font-style: italic; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-Bold.woff2?v=bd86c69e12) format("woff2"); font-weight: 700; font-style: normal; font-display: swap; }
+@font-face { font-family: "Gentium Book"; src: url(fonts/GentiumBook-BoldItalic.woff2?v=bd86c69e12) format("woff2"); font-weight: 700; font-style: italic; font-display: swap; }
 /* block: with swap, readers would see fallback junk for CSUR code points */
-@font-face { font-family: "Tengwar Keys"; src: url(fonts/TengwarKeys-subset.woff2?v=89312d4de4) format("woff2"); font-display: block; }
+@font-face { font-family: "Tengwar Keys"; src: url(fonts/TengwarKeys-subset.woff2?v=bd86c69e12) format("woff2"); font-display: block; }
 
 :root {
   color-scheme: light dark;
@@ -93,6 +93,11 @@ header.site a:hover { text-decoration: underline; }
                 border-radius: 999px; min-block-size: 44px; min-inline-size: 44px; padding: 0 .9em; cursor: pointer; }
 .theme-toggle:hover { background: var(--surface); }
 html[data-embed="app"] .theme-toggle { display: none; }
+.script-toggle { font: inherit; white-space: nowrap; flex: none; color: var(--text); background: transparent; border: 1px solid var(--border);
+                 border-radius: 999px; min-block-size: 44px; padding: 0 .9em; cursor: pointer; margin-inline-start: auto; }
+.script-toggle:hover { background: var(--surface); }
+.script-toggle + .theme-toggle { margin-inline-start: .5em; }
+.st-label { color: var(--muted); }
 
 .page-head { max-inline-size: calc(var(--col) + 2.5rem); margin-inline: auto; }
 .page-head > * { max-inline-size: var(--col); margin-inline: auto; }
@@ -276,6 +281,17 @@ td .tengwar, th .tengwar { font-size: 1.35em; }
 table.has-tengwar { line-height: 1.9; }
 .tengwar mark.hl { padding-inline: .08em; }
 
+/* Elvish words set Tengwar-first, the Latin floating above as a reading aid */
+.elv { font-style: normal; }
+.elv ruby { ruby-position: over; ruby-align: center; }
+.elv .tengwar { font-size: 1.25em; }
+.elv rt { font: italic .62em/1 var(--font-text); color: var(--muted); letter-spacing: .01em; padding-block-end: .1em; }
+html[data-script="latin"] .elv .tengwar { display: none; }
+html[data-script="latin"] .elv rt { display: inline; font: inherit; font-style: italic; color: inherit; padding: 0; }
+b .elv .tengwar { font-weight: 400; }
+b .elv rt { font-style: normal; font-weight: 600; }
+html[data-script="latin"] b .elv rt { font-style: normal; font-weight: inherit; }
+
 /* index */
 .chapters { list-style: none; padding: 0; margin: var(--s-5) auto var(--s-6); counter-reset: none; }
 .chapters li { display: grid; grid-template-columns: 1fr auto; align-items: baseline; gap: var(--s-3); border-bottom: 1px solid var(--border); margin: 0; }
@@ -292,7 +308,7 @@ table.has-tengwar { line-height: 1.9; }
   :root, :root[data-theme] { --bg: #fff; --surface: #f4f4f4; --thead: #eee; --text: #000; --term: #000; --muted: #333;
           --link: #000; --accent: #555; --hl: #000; --hl-bg: #e8e8e8; --border: #bbb; color-scheme: light; }
   body { font-size: 11pt; line-height: 1.4; }
-  header.site, .toc, .pager, .fab, .to-contents, .anchor, .theme-toggle, .gloss-filter, .skip { display: none !important; }
+  header.site, .toc, .pager, .fab, .to-contents, .anchor, .theme-toggle, .script-toggle, .gloss-filter, .skip { display: none !important; }
   .layout, .page-head { display: block !important; padding: 0 !important; }
   .body > *, .body > .sec > *, .body > .letter > *, .page-head > * { max-inline-size: 6.5in; }
   a[href^="http"]::after { content: " (" attr(href) ")"; font-size: .85em; word-break: break-all; }

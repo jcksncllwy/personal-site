@@ -18,6 +18,18 @@
   });
   paint();
 
+  // Script: Elvish words in Tengwar (Latin above) or plain Latin.
+  const st = $(".script-toggle");
+  const spaint = () => { if (!st) return; const latin = r.dataset.script === "latin";
+    $(".st-state", st).textContent = latin ? "Latin" : "Tengwar";
+    st.setAttribute("aria-pressed", String(!latin));
+    st.setAttribute("aria-label", `Elvish words shown in ${latin ? "Latin letters" : "Tengwar"}. Switch`); };
+  st && st.addEventListener("click", () => {
+    if (r.dataset.script === "latin") { delete r.dataset.script; store("script"); } else { r.dataset.script = "latin"; store("script", "latin"); }
+    spaint();
+  });
+  spaint();
+
   // Open <details> (answer keys) targeted by the hash.
   const openHash = () => {
     const id = decodeURIComponent(location.hash.slice(1)), el = id && d.getElementById(id);
