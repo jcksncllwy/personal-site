@@ -1,10 +1,10 @@
-import * as G from './grammar.js?v=87a3a7a9';
-import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=87a3a7a9';
-import * as Q from './quenya.js?v=87a3a7a9';
-import { review, links, facts, describes, canBe } from './agree.js?v=87a3a7a9';
+import * as G from './grammar.js?v=edec19d2';
+import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=edec19d2';
+import * as Q from './quenya.js?v=edec19d2';
+import { review, links, facts, describes, canBe } from './agree.js?v=edec19d2';
 
 const $main = document.getElementById('main'), $toast = document.getElementById('toast');
-const get = u => fetch(u + '?v=87a3a7a9').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+const get = u => fetch(u + '?v=edec19d2').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
 const lex = {}, STORE = 'atanion-workshop';
 let rules, sources, signs, timer;
 const toast = t => { $toast.textContent = t; clearTimeout(timer); timer = setTimeout(() => $toast.textContent = '', 3500); };
@@ -185,7 +185,7 @@ async function edit(id) {
     left.replaceChildren(...[
       h('div', { class: 'box' }, field('English phrase', c, 'phrase', { then: () => {} }), field('Where the quote is from (optional)', c, 'source', { ph: 'Arwen, The Return of the King' }),
         signEditor('Adjust the English Tengwar', () => englishTengwar(c), v => c.english.tengwar = v)),
-      h('div', { class: 'tabs' }, ['q', 's'].map(l => h('button', { 'aria-pressed': String(l === lang), onclick: async () => { lang = l; sel = -1; picking = true; entry = null; swap = null; query = ''; await load(l); draw(); } }, LANG[l]))),
+      h('div', { class: 'tabs' }, ['q', 's'].map(l => h('button', { 'aria-pressed': String(l === lang), onclick: async () => { await load(l); lang = l; sel = -1; picking = true; entry = null; swap = null; query = ''; draw(); } }, LANG[l]))),
       h('div', { class: 'box' }, h('h2', {}, `${LANG[lang]} words`),
         b.words.length ? h('div', { class: 'words' }, b.words.map((x, i) => h('button', { 'aria-pressed': String(i === sel && !picking), onclick: async () => { sel = i; picking = false; swap = null; entry = lex[lang].find(e => e.i === x.id) || null; draw(); } }, x.f || '…', h('small', {}, x.lit)))) : h('p', { class: 'muted' }, 'No words yet. Pick an English word below, or search.'),
         h('div', { class: 'row' }, h('button', { onclick: () => { picking = true; entry = null; swap = null; sel = b.words.length; draw(); left.querySelector('.find')?.focus(); } }, 'Add a word'),

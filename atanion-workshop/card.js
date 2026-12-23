@@ -1,5 +1,5 @@
 // The card (used for both the live page and the PNG) and the PNG painter.
-import { elvish, english } from './transcribe.js?v=87a3a7a9';
+import { elvish, english } from './transcribe.js?v=edec19d2';
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
