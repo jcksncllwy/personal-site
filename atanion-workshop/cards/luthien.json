@@ -1,0 +1,14 @@
+{"id":"luthien","phrase":"For mine is the choice of Lúthien","source":"Arwen, The Return of the King","blocks":[
+{"lang":"q","words":[
+{"f":"an","lit":"for","gram":"Conjunction","note":"“For, because.” Galadriel’s lament uses it: *an sí Tintallë…*","label":"tolkien","id":"1060041221","cite":["LotR/377"],"rules":[]},
+{"f":"ninya","lit":"mine","gram":"Possessive pronoun, 1st person singular","note":"Tolkien used it as “my” with a noun. Standing alone as “mine” is accepted modern usage.","label":"adapted","id":"1212718677","cite":["LR/72"],"rules":["q-poss-indep"]},
+{"f":"ná","lit":"is","gram":"Verb “to be,” present, 3rd person singular","note":"“Is.” Quenya can also leave it out.","label":"tolkien","id":"2562596025","cite":["LotR/377"],"rules":["q-copula"]},
+{"f":"cilmë","lit":"choice","gram":"Noun, nominative singular","note":"“Choice,” from the root *KIL*, “choose.” It needs no “the,” because the genitive after it already makes it definite.","label":"tolkien","id":"545997331","cite":["PE22/149"],"rules":["q-genitive-def"]},
+{"f":"Lúthiéno","lit":"of Lúthien","gram":"Name, genitive singular","note":"*Lúthien* + *-o*, “of.” The *e* lengthens to *é* because the name is long. The name is Sindarin; the Quenya ending is added here.","label":"adapted","id":"2552292865","cite":["PE17/15"],"rules":["q-genitive","q-lengthen"]}]},
+{"lang":"s","note":"**Why it’s reworded:** this says “The choice of Lúthien is my choice.” Eldamo lists no Sindarin word from Tolkien for “for” in the sense of “because,” or for “mine” on its own.","words":[
+{"f":"cilith","lit":"choice","gram":"Noun, singular","note":"“Choice.” Modern coinage from the same root as Quenya *cilmë*. Tolkien left no Sindarin word for it.","label":"coined","id":"302495165","cite":[],"rules":[]},
+{"f":"Lúthien","lit":"of Lúthien","gram":"Name, used as a genitive","note":"No ending: Sindarin shows “of” by word order, as in *Ennyn Durin*, “Doors of Durin.”","label":"tolkien","id":"2552292865","cite":["PE17/15"],"rules":["s-genitive"]},
+{"f":"[is]","lit":"[is]","gram":"No verb","note":"Sindarin normally leaves out “is.”","label":"tolkien","cite":[],"rules":["s-copula"]},
+{"f":"i","lit":"the","gram":"Definite article, singular","note":"“The.” It softens the first consonant of the next word.","label":"tolkien","cite":[],"rules":["s-article"]},
+{"f":"gilith","lit":"choice","gram":"Noun, singular, soft mutation","note":"The same word as *cilith*: after *i*, *c* becomes *g*.","label":"coined","id":"302495165","cite":[],"rules":["s-soft","s-where"]},
+{"f":"nín","lit":"my","gram":"Possessive, 1st person singular","note":"“My.” It follows its noun, as in *Adar nín*, “my father.”","label":"tolkien","id":"191574293","cite":["UT/40"],"rules":["s-possessive"]}]}]}

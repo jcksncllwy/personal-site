@@ -1,0 +1,520 @@
+[
+ {
+  "id": "q-genitive",
+  "lang": "q",
+  "title": "Genitive case",
+  "sum": "Add -o for “of”. A final -a or -o is replaced; plurals take -on.",
+  "quote": [
+   "Singular and dual nouns simply add -o.",
+   "Singular nouns ending in -a or -o replace their last vowel with -o.",
+   "Plural nouns add the suffix -on to their plural form: -ion, -ron or (partitive plural) -lion."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.2",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-2",
+   "more": "https://eldamo.org/content/words/word-2537177661.html"
+  }
+ },
+ {
+  "id": "q-genitive-def",
+  "lang": "q",
+  "title": "No “the” before a genitive phrase",
+  "sum": "The genitive already makes the noun definite.",
+  "quote": [
+   "Quenya frequently omits the definite article with genitive and possessive constructions in cases where English would use “the”"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§6.3.3.2",
+   "url": "/readable-eldamo/eldamo-intro-quenya-06.html#c6-3-3-2",
+   "more": "https://eldamo.org/content/words/word-4206877523.html"
+  }
+ },
+ {
+  "id": "q-possessive",
+  "lang": "q",
+  "title": "Possessive case",
+  "sum": "Add -va after a vowel, -wa after a consonant. For things owned.",
+  "quote": [
+   "For nouns ending in a vowel, add -va.",
+   "For nouns ending in a consonant (including t-duals), add -wa.",
+   "For the plural possessive of vocalic nouns, the suffix -iva is added to the stem."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.3",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-3",
+   "more": "https://eldamo.org/content/words/word-3983087533.html"
+  }
+ },
+ {
+  "id": "q-dative",
+  "lang": "q",
+  "title": "Dative case",
+  "sum": "Add -n, or -en after a consonant, for “to” or “for”.",
+  "quote": [
+   "The dative noun case is for indirect objects, equivalent to English “to, for”.",
+   "For singular consonantal nouns, it is formed by adding -en to the stem, with a joining vowel e.",
+   "For plural vocalic nouns, it is formed by adding -in to the noun stem."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.1",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-1",
+   "more": "https://eldamo.org/content/words/word-1853042105.html"
+  }
+ },
+ {
+  "id": "q-allative",
+  "lang": "q",
+  "title": "Allative case",
+  "sum": "Add -nna for “to, towards”.",
+  "quote": [
+   "Allative: Movement towards object: -(e)nna “to(wards)”.",
+   "Singular consonantal nouns use the joining vowel e."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-4",
+   "more": "https://eldamo.org/content/words/word-488436569.html"
+  }
+ },
+ {
+  "id": "q-ablative",
+  "lang": "q",
+  "title": "Ablative case",
+  "sum": "Add -llo for “from”.",
+  "quote": [
+   "Ablative: Movement away from an object: -(e)llo “from”.",
+   "Singular consonantal nouns use the joining vowel e."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-4",
+   "more": "https://eldamo.org/content/words/word-3384394593.html"
+  }
+ },
+ {
+  "id": "q-locative",
+  "lang": "q",
+  "title": "Locative case",
+  "sum": "Add -ssë for “in, at, on”.",
+  "quote": [
+   "Locative: Location at object: -(e)ssë “in, at, on”.",
+   "Singular consonantal nouns use the joining vowel e."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-4",
+   "more": "https://eldamo.org/content/words/word-988788179.html"
+  }
+ },
+ {
+  "id": "q-instrumental",
+  "lang": "q",
+  "title": "Instrumental case",
+  "sum": "Add -nen for “with, by means of”. After a consonant the ending often assimilates.",
+  "quote": [
+   "The instrumental case indicates the means by which an action occurs and uses the suffix -nen after vowels.",
+   "After r, l, it becomes -men",
+   "After n, t, c it becomes -wen",
+   "After more complex noun stems, it becomes -anen"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.5",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-5",
+   "more": "https://eldamo.org/content/words/word-1605931301.html"
+  }
+ },
+ {
+  "id": "q-plural",
+  "lang": "q",
+  "title": "Noun plurals",
+  "sum": "-r after most vowels; final -ë becomes -i; consonants add -i.",
+  "quote": [
+   "Vocalic nouns add -r",
+   "E-nouns change the final -e to -i",
+   "ie-nouns and le-nouns use er-plurals",
+   "Consonantal nouns add -i"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.2.2",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-2-2",
+   "more": "https://eldamo.org/content/words/word-2870822299.html"
+  }
+ },
+ {
+  "id": "q-stem",
+  "lang": "q",
+  "title": "Noun stems",
+  "sum": "Some nouns change shape before an ending.",
+  "quote": [
+   "Some nouns have stems different from the base noun"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.2.1",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-2-1",
+   "more": "https://eldamo.org/content/words/word-1711525749.html"
+  }
+ },
+ {
+  "id": "q-lengthen",
+  "lang": "q",
+  "title": "Prosodic lengthening",
+  "sum": "Long words with a light second-to-last syllable lengthen a vowel before some endings.",
+  "quote": [
+   "Vowel lengthening can be triggered when the base word is trisyllabic or longer",
+   "The word ends in a single consonant and the suffix begins with a vowel",
+   "The genitive suffix -o → Atanatáro “of a Father of Men”"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§6.1.3.1",
+   "url": "/readable-eldamo/eldamo-intro-quenya-06.html#c6-1-3-1",
+   "more": "https://eldamo.org/content/words/word-3082255977.html"
+  }
+ },
+ {
+  "id": "q-poss-suffix",
+  "lang": "q",
+  "title": "Possessive endings",
+  "sum": "“My”, “your” and so on are noun endings, added before any case or plural.",
+  "quote": [
+   "Possessive suffixes appended to nouns before any case suffix or plural marker: -nya “my”.",
+   "The possessive suffixes require a joining vowel when added to a noun ending in a consonant"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-4",
+   "more": "https://eldamo.org/content/words/word-4077936885.html"
+  }
+ },
+ {
+  "id": "q-poss-indep",
+  "lang": "q",
+  "title": "Independent possessives",
+  "sum": "ninya “my” can stand alone as “mine”. This is modern practice built on two attested examples.",
+  "quote": [
+   "There are a few examples of independent possessive pronouns in Tolkien’s writing: ninya “my” (LR/72), menya “our” (VT43/11).",
+   "it has become established practice to use them as possessive pronouns as well"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§3.2.3.2",
+   "url": "/readable-eldamo/eldamo-intro-quenya-03.html#c3-2-3-2",
+   "more": "https://eldamo.org/content/words/word-4077936885.html"
+  }
+ },
+ {
+  "id": "q-copula",
+  "lang": "q",
+  "title": "“To be”",
+  "sum": "ná is “is”, plural nár. It is often left out.",
+  "quote": [
+   "The verb ná- is used to equate a (pro)noun to a noun or adjective like English “to be”.",
+   "Omitted completely: For simple subject-predicate statements in the present/aorist"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§2.3.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-02.html#c2-3-4",
+   "more": "https://eldamo.org/content/words/word-1838953111.html"
+  }
+ },
+ {
+  "id": "q-aorist",
+  "lang": "q",
+  "title": "Aorist tense",
+  "sum": "The simple present, for general truths: “eats”.",
+  "quote": [
+   "Equivalent to the English simple present, for timeless or habitual actions",
+   "Basic Verbs: Add an –ë to the stem, or i with further inflections.",
+   "A-stem Verbs: Use the stem unmodified, to which further inflections are added."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.2",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-2",
+   "more": "https://eldamo.org/content/words/word-2025078257.html"
+  }
+ },
+ {
+  "id": "q-present",
+  "lang": "q",
+  "title": "Present tense",
+  "sum": "Ongoing action: “is eating”. Lengthens the base vowel.",
+  "quote": [
+   "Equivalent to the English present continuous",
+   "Basic Verbs: Lengthen the base vowel and add an –a to the stem, then add any inflections.",
+   "A-stem Verbs: Lengthen the base vowel (if possible) and change the final –a to -ëa, then add any inflections."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.3",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-3",
+   "more": "https://eldamo.org/content/words/word-4095499405.html"
+  }
+ },
+ {
+  "id": "q-future",
+  "lang": "q",
+  "title": "Future tense",
+  "sum": "Add -uva: “will eat”.",
+  "quote": [
+   "In most cases the suffix -uva is added directly to the stem",
+   "The suffix -uva generally replaces the final a"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-4",
+   "more": "https://eldamo.org/content/words/word-2817430301.html"
+  }
+ },
+ {
+  "id": "q-past",
+  "lang": "q",
+  "title": "Past tense",
+  "sum": "Irregular. Prefer a form Tolkien wrote.",
+  "quote": [
+   "Quenya past tenses are fairly irregular and the summary below only discusses the common patterns."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.5",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-5",
+   "more": "https://eldamo.org/content/words/word-3224058975.html"
+  }
+ },
+ {
+  "id": "q-gerund",
+  "lang": "q",
+  "title": "Gerund",
+  "sum": "Add -ië: “eating”.",
+  "quote": [
+   "The gerund is formed with the suffix -ië",
+   "This replaces the final a of a-stem verbs"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.8",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-8",
+   "more": "https://eldamo.org/content/words/word-2279685699.html"
+  }
+ },
+ {
+  "id": "q-subject",
+  "lang": "q",
+  "title": "Subject endings",
+  "sum": "“I”, “you”, “we” and so on are added to the verb.",
+  "quote": [
+   "Subject suffixes for pronominal suffixes appended to verbs: -n(yë) “I”."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-4",
+   "more": "https://eldamo.org/content/words/word-1020286637.html"
+  }
+ },
+ {
+  "id": "q-verb-plural",
+  "lang": "q",
+  "title": "Plural verbs",
+  "sum": "A verb with a plural subject adds -r.",
+  "quote": [
+   "Add -r if the subject is plural and is not a pronoun suffixed to the verb."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.7",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-7",
+   "more": "https://eldamo.org/content/words/word-1421037119.html"
+  }
+ },
+ {
+  "id": "q-adjective",
+  "lang": "q",
+  "title": "Adjective agreement",
+  "sum": "Adjectives come before the noun and turn plural with it: -a becomes -ë.",
+  "quote": [
+   "Adjectives generally precede the noun they modify, and must be plural if the noun they modify is plural",
+   "a-adjectives change the final a to ë",
+   "ëa-adjectives change the final ëa to ië",
+   "e-adjectives change the final ë to i"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.7.1",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-7-1",
+   "more": "https://eldamo.org/content/words/word-1562793387.html"
+  }
+ },
+ {
+  "id": "s-soft",
+  "lang": "s",
+  "title": "Soft mutation",
+  "sum": "Softens a first consonant: p t c become b d g; b d become v dh; g disappears; m becomes v.",
+  "quote": [
+   "Initial voiceless stops (p, t, c) become voiced stops (b, d, g).",
+   "Voiced stops (b, d, g) become voiced spirants (v, dh, ’).",
+   "Nasal m becomes v.",
+   "Sibilants and spirants (s, h, wh) become “softer spirants” (h, ch, chw).",
+   "Ancient nasalized stops ([m]b, [n]d, [n]g) become nasals (m, n, ñ)."
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "soft mutation",
+   "url": "https://eldamo.org/content/words/word-3345651089.html"
+  }
+ },
+ {
+  "id": "s-nasal",
+  "lang": "s",
+  "title": "Nasal mutation",
+  "sum": "After plural in, and an: p t c become ph th ch; b d g become m n ng.",
+  "quote": [
+   "Voiceless stops (p, t, c) become voiceless spirants (ph, th, ch).",
+   "Voiced stops (b, d, g) become simple nasals (m, n, ñ).",
+   "In initial clusters, however, voiced stops are preserved: bl, dr, gw, etc.",
+   "Breath h becomes ch, and wh becomes chw."
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "nasal mutation",
+   "url": "https://eldamo.org/content/words/word-769508253.html"
+  }
+ },
+ {
+  "id": "s-stop",
+  "lang": "s",
+  "title": "Stop mutation",
+  "sum": "After o “from” and ed “out of”: p t c become ph th ch.",
+  "quote": [
+   "Initial voiceless stops (p, t, c) become voiceless spirants (ph, th, ch).",
+   "h becomes ch.",
+   "Before most consonants, the d in the preposition is lost"
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "stop mutation",
+   "url": "https://eldamo.org/content/words/word-2685393723.html"
+  }
+ },
+ {
+  "id": "s-mixed",
+  "lang": "s",
+  "title": "Mixed mutation",
+  "sum": "After en “of the”: p t c become b d g; b d g m stay.",
+  "quote": [
+   "Initial voiceless stops (p, t, c) become voiced stops (b, d, g).",
+   "Voiced stops (b, d, g) and nasals (m) are unchanged.",
+   "Spirants (s, h) become “softer spirants” (h, ch)."
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "mixed mutation",
+   "url": "https://eldamo.org/content/words/word-2335703953.html"
+  }
+ },
+ {
+  "id": "s-where",
+  "lang": "s",
+  "title": "Where soft mutation applies",
+  "sum": "After the singular article, on adjectives after a noun, and on direct objects.",
+  "quote": [
+   "The singular definite article i “the” induces soft mutation on a following word, but the plural definite article i(n) induces nasal mutation.",
+   "Adjectives following a noun or pronoun that they modified."
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "soft mutation in grammar",
+   "url": "https://eldamo.org/content/words/word-3569718219.html"
+  }
+ },
+ {
+  "id": "s-article",
+  "lang": "s",
+  "title": "Definite article",
+  "sum": "i “the”, plural in. It changes the next consonant.",
+  "quote": [
+   "Like English, Sindarin has a definite article i “the”, but unlike English it has no indefinite article “a, an”.",
+   "The definite article also has a plural form in which causes nasal mutation"
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "definite article",
+   "url": "https://eldamo.org/content/words/word-3256437065.html"
+  }
+ },
+ {
+  "id": "s-genitive",
+  "lang": "s",
+  "title": "“Of” by word order",
+  "sum": "Put the owner second, with no ending and no mutation: Ennyn Durin, “Doors of Durin”.",
+  "quote": [
+   "Two nouns in juxtaposition, where the second noun modifies the first adjectivally/genitivally."
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "genitive",
+   "url": "https://eldamo.org/content/words/word-2756034301.html"
+  }
+ },
+ {
+  "id": "s-copula",
+  "lang": "s",
+  "title": "No verb for “is”",
+  "sum": "Sindarin sets subject and predicate side by side.",
+  "quote": [
+   "the subject and predicate are simply placed next to each other with no joining word",
+   "na- almost never appears as a copula in the published corpus"
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "copula",
+   "url": "https://eldamo.org/content/words/word-4139775763.html"
+  }
+ },
+ {
+  "id": "s-possessive",
+  "lang": "s",
+  "title": "Possessives follow the noun",
+  "sum": "nín “my”, lín “your” and so on follow the noun and soften.",
+  "quote": [
+   "In all attested uses of the Sindarin possessive pronouns, they follow the noun and undergo soft mutation like adjectives.",
+   "In most examples the noun itself also has a definite article."
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "possessive pronouns",
+   "url": "https://eldamo.org/content/words/word-1963904915.html"
+  }
+ },
+ {
+  "id": "s-plural",
+  "lang": "s",
+  "title": "Plurals by vowel change",
+  "sum": "Like “man, men”: adan, edain.",
+  "quote": [
+   "Sindarin plurals are (for the most part) formed using vowel mutations rather than a suffix like English’s plural suffix “-(e)s”.",
+   "Non-final a → e",
+   "Intruded a → ai",
+   "Final e → i",
+   "Final o → y"
+  ],
+  "src": {
+   "name": "Eldamo, Sindarin grammar",
+   "sec": "plural nouns",
+   "url": "https://eldamo.org/content/words/word-2894407865.html"
+  }
+ }
+]
