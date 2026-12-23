@@ -1,5 +1,5 @@
 // The card (used for both the live page and the PNG) and the PNG painter.
-import { elvish, english } from './transcribe.js?v=fa6fbf03';
+import { elvish, english } from './transcribe.js?v=87a3a7a9';
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -25,7 +25,7 @@ export const setSources = s => { books = s; };
 /** "PE17/15" -> "Parma Eldalamberon 17, p. 15" */
 export function citation(p) {
   const [a, ...b] = p.split('/'), at = b.join('/');
-  return (books[a] || a) + (!at ? '' : /^\d/.test(at) && a !== 'Let' ? `, p. ${at}` : `, ${at}`);
+  return (books[a] || a) + (!at ? '' : /^\d/.test(at) && !/^\d{4}-/.test(at) && a !== 'Let' ? `, p. ${at}` : `, ${at}`);
 }
 
 export function renderCard(card, rules, { links = true } = {}) {

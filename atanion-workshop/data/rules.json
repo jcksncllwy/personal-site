@@ -359,6 +359,243 @@
   }
  },
  {
+  "id": "q-partitive",
+  "lang": "q",
+  "title": "Partitive plural",
+  "sum": "-li means “some, many” of a group.",
+  "quote": [
+   "Partitive plurals describe an indefinite group that is less than the entire class, using the suffix -li = “some, many”.",
+   "a joining vowel e (-eli) if there is no suitable assimilation"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.2.3",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-2-3"
+  }
+ },
+ {
+  "id": "q-dual",
+  "lang": "q",
+  "title": "Pairs (the dual)",
+  "sum": "Natural pairs take -t after a vowel, -u after a consonant or after t, d.",
+  "quote": [
+   "Consonantal nouns use the dual suffix -u: atan “a man” → atanu “a pair of men”.",
+   "Vocalic nouns use the dual suffix -t: cirya “a ship” → ciryat “a pair of ships”.",
+   "Nouns with t, d before the final vowel use u instead"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.2.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-2-4"
+  }
+ },
+ {
+  "id": "q-poss-agree",
+  "lang": "q",
+  "title": "Possessive agreement",
+  "sum": "-va becomes -vë when the thing owned is plural.",
+  "quote": [
+   "As with adjectives, the final vowel a of the possessive becomes ë when the thing possessed is in the plural"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.3.3",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-3-3"
+  }
+ },
+ {
+  "id": "q-perfect",
+  "lang": "q",
+  "title": "Perfect tense",
+  "sum": "“Has eaten”: repeat the base vowel in front, lengthen it, add -ië.",
+  "quote": [
+   "The base vowel is prefixed to the verb as an augment.",
+   "The base vowel lengthens if possible (not for diphthongs or before consonant clusters).",
+   "The suffix -ië is added, replacing the final vowel if any.",
+   "The augment is optional, especially in poetry."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.6",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-6"
+  }
+ },
+ {
+  "id": "q-object",
+  "lang": "q",
+  "title": "Object endings",
+  "sum": "-s “him, her, it” and -t “them” go at the very end of a verb.",
+  "quote": [
+   "There are two object suffixes that may be added to verbs: -s “him/her” and -t “them”.",
+   "If added to a subject suffix, the long suffix form must be used"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.7",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-7"
+  }
+ },
+ {
+  "id": "q-verb-dual",
+  "lang": "q",
+  "title": "Dual verbs",
+  "sum": "A verb adds -t when its subject is a pair.",
+  "quote": [
+   "Use the dual suffix -t if the subject is a dual, two items"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.7",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-7"
+  }
+ },
+ {
+  "id": "q-infinitive",
+  "lang": "q",
+  "title": "Infinitives",
+  "sum": "“To eat” is the bare aorist stem; -ita makes one that can take endings.",
+  "quote": [
+   "The simple infinitive is the uninflected aorist stem.",
+   "The particular infinitive is formed with the suffix -ita."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.8",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-8"
+  }
+ },
+ {
+  "id": "q-participle",
+  "lang": "q",
+  "title": "Participles",
+  "sum": "-ila “eating”, -(i)na “eaten”. They act as adjectives.",
+  "quote": [
+   "Formed with the suffix -ila added to the verb stem indicating the action the noun is performing.",
+   "Formed with the suffix -(i)na combined with the verb stem indicating an action performed on the noun."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.9",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-9"
+  }
+ },
+ {
+  "id": "q-command",
+  "lang": "q",
+  "title": "Commands",
+  "sum": "á before the plain verb: á tulë “come”.",
+  "quote": [
+   "The imperative particle á is placed before uninflected aorist form of the verb"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.6.1",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-6-1"
+  }
+ },
+ {
+  "id": "q-adverb",
+  "lang": "q",
+  "title": "Adverbs",
+  "sum": "Add -vë to an adjective.",
+  "quote": [
+   "The suffix -vë can be used to turn an adjective into an adverb"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.7.2",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-7-2"
+  }
+ },
+ {
+  "id": "q-intensive",
+  "lang": "q",
+  "title": "“Very” and “most”",
+  "sum": "an- “very”, ar- “most”, added to the front of an adjective.",
+  "quote": [
+   "The intensive prefix is an(a)- “very” added to adjectives.",
+   "Before m, p the prefix is am-.",
+   "The superlative prefix (actually a greater intensive) is ar(i)- “exceedingly, most”."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.7.3",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-7-3"
+  }
+ },
+ {
+  "id": "q-pronoun",
+  "lang": "q",
+  "title": "Pronouns",
+  "sum": "Separate pronouns, verb endings, noun endings and emphatic forms.",
+  "quote": [
+   "Independent pronouns used for direct objects and declined pronouns: ni “me”.",
+   "Emphatic pronouns usable as both subject and object: inyë “even I”."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-4"
+  }
+ },
+ {
+  "id": "q-they",
+  "lang": "q",
+  "title": "“They” and “their”",
+  "sum": "Tolkien used both -ntë and -ltë.",
+  "quote": [
+   "both -ltë and -ntë were used often enough by Tolkien that it is hard to say which he preferred"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-4"
+  }
+ },
+ {
+  "id": "q-numbers",
+  "lang": "q",
+  "title": "Numbers",
+  "sum": "Atta “two” takes a singular noun; three and up take a plural.",
+  "quote": [
+   "atta “two” is used with singular nouns",
+   "Larger numbers are used with plural nouns"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.8.6",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-8-6"
+  }
+ },
+ {
+  "id": "q-negative",
+  "lang": "q",
+  "title": "The verb “not to be”",
+  "sum": "ui “is not”, past únë, future úva.",
+  "quote": [
+   "Quenya has a negative verb ui- “to not be”."
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.8.4",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-8-4"
+  }
+ },
+ {
+  "id": "q-weak-past",
+  "lang": "q",
+  "title": "Regular pasts for longer verbs",
+  "sum": "Most verbs in -a or -u add -në.",
+  "quote": [
+   "Other a-stem and u-stem verbs frequently have weak pasts adding the -në suffix to the verb stem"
+  ],
+  "src": {
+   "name": "Eldamo Introductory Quenya",
+   "sec": "§12.5.5",
+   "url": "/readable-eldamo/eldamo-intro-quenya-12.html#c12-5-5"
+  }
+ },
+ {
   "id": "s-soft",
   "lang": "s",
   "title": "Soft mutation",

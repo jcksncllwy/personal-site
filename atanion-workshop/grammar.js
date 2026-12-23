@@ -1,5 +1,5 @@
-// Quenya and Sindarin form builders. Each returns {f: form, name, gram, rule: [rule ids], note?}.
-// They suggest; the person building the card decides. Rules: data/rules.json.
+// Shared spelling helpers and the Sindarin form builders: {f: form, name, gram, rule: [rule ids]}.
+// They suggest; the person building the card decides. Quenya lives in quenya.js.
 
 const V = 'aeiouáéíóúëäöüyâêîôûŷ';
 const LONG = { a: 'á', e: 'é', ë: 'é', i: 'í', o: 'ó', u: 'ú' };
@@ -28,110 +28,6 @@ export function isLong(w) {
   const s = syllables(w); if (s.length < 3) return false;
   const p = s[s.length - 2]; return !p.long && p.cons <= 1;
 }
-const lengthen = s => s.replace(/[aeëiou]$/, c => LONG[c]);
-const lengthenLast = s => s.replace(/([aeiou])([^aeiouáéíóú]+)$/, (m, v, c) => LONG[v] + c);
-
-const Q = [
-  ['', 'nominative singular', []],
-  ['pl', 'nominative plural', ['q-plural']],
-  ['gen', 'genitive singular', ['q-genitive']], ['genpl', 'genitive plural', ['q-genitive', 'q-plural']],
-  ['pos', 'possessive singular', ['q-possessive']], ['pospl', 'possessive plural', ['q-possessive', 'q-plural']],
-  ['dat', 'dative singular', ['q-dative']], ['datpl', 'dative plural', ['q-dative', 'q-plural']],
-  ['all', 'allative singular', ['q-allative']], ['allpl', 'allative plural', ['q-allative', 'q-plural']],
-  ['abl', 'ablative singular', ['q-ablative']], ['ablpl', 'ablative plural', ['q-ablative', 'q-plural']],
-  ['loc', 'locative singular', ['q-locative']], ['locpl', 'locative plural', ['q-locative', 'q-plural']],
-  ['ins', 'instrumental singular', ['q-instrumental']], ['inspl', 'instrumental plural', ['q-instrumental', 'q-plural']],
-];
-export const CASE_GLOSS = { gen: 'of', pos: '’s', dat: 'to, for', all: 'to, towards', abl: 'from', loc: 'in, at, on', ins: 'with, by' };
-
-function qCases(word, stemHint) {
-  const w = plain(clean(word));
-  const stem = stemHint ? plain(clean(stemHint)).replace(/-$/, '') : w;
-  const L = isLong(w), o = {};
-  if (/[aeiou]$/.test(w) && !(stemHint && /[^aeiou]$/.test(stem))) {
-    const end = w.slice(-1), base = w.slice(0, -1), wl = L ? lengthen(w) : w;
-    const rPlural = !(end === 'e') || /ie$|le$/.test(w);
-    o[''] = w;
-    o.pl = rPlural ? w + 'r' : base + 'i';
-    o.gen = /oa$/.test(w) ? w.slice(0, -2) + 'uo' : end === 'a' || end === 'o' ? base + 'o' : w + 'o';
-    o.genpl = !rPlural ? base + 'ion' : /ri$/.test(w) ? w + 'on' : wl + 'ron';
-    o.pos = (end === 'i' ? lengthen(w) : wl) + 'va';
-    o.dat = w + 'n';
-    o.all = w + 'nna'; o.allpl = w + 'nnar'; o.abl = w + 'llo'; o.ablpl = w + 'llon';
-    o.loc = w + 'sse'; o.locpl = w + 'ssen';
-    o.ins = (end === 'i' ? lengthen(w) : wl) + 'nen';
-    const pi = /ie$/.test(w) ? base + 'ai' : end === 'e' ? base + 'i' : end === 'i' ? w : w + 'i';
-    const pl = /[^aou]i$/.test(pi) && !/ai$/.test(pi) ? lengthen(pi) : pi;
-    o.datpl = pi + 'n'; o.pospl = pl + 'va'; o.inspl = pl + 'nen';
-  } else {
-    const single = /[aeiouáéíóú][^aeiouáéíóú]$/.test(stem), sl = L && single && stem === w ? lengthenLast(stem) : stem;
-    o[''] = w;
-    o.pl = sl + 'i'; o.gen = sl + 'o'; o.genpl = sl + 'ion'; o.dat = sl + 'en'; o.datpl = sl + 'in';
-    o.pos = single ? stem + 'wa' : stem + 'ua'; o.pospl = stem + 'íva';
-    o.all = stem + 'enna'; o.allpl = stem + 'innar'; o.abl = stem + 'ello'; o.ablpl = stem + 'illon';
-    o.loc = stem + 'esse'; o.locpl = stem + 'issen'; o.inspl = stem + 'ínen';
-    o.ins = stem + (!single ? 'anen' : /[rl]$/.test(stem) ? 'men' : /[ntc]$/.test(stem) ? 'wen' : 'anen');
-  }
-  return o;
-}
-
-export function qNoun(word, stem) {
-  const o = qCases(word, stem), L = isLong(clean(word));
-  return Q.map(([k, gram, rule]) => {
-    const r = { f: k ? dots(o[k]) : clean(word), key: k, gram, rule: [...rule] };
-    if (stem && k) r.rule.push('q-stem');
-    if (L && k && /[áéíóú]/.test(o[k].slice(plain(clean(word)).length - 2)) && !/pl$/.test(k)) r.rule.push('q-lengthen');
-    if (/ie$/.test(plain(clean(word))) && ['datpl', 'pospl', 'inspl'].includes(k)) r.note = 'Eldamo marks this ending as speculative.';
-    if (k === 'ins' && !/[aeiouë]$/.test(clean(word))) r.note = 'The course marks these consonant endings as speculative.';
-    if (k === 'pos' && /ua$/.test(o[k])) r.note = 'The course marks -ua as speculative.';
-    return r;
-  });
-}
-
-// person: [label, ending after a vowel, ending after a consonant]
-const POSS = [['my', 'nya', 'inya'], ['your (familiar)', 'tya', 'etya'], ['your (polite)', 'lya', 'elya'], ['his, her', 'rya', 'ya'],
-  ['our (not yours)', 'lma', 'elma'], ['our (yours too)', 'lva', 'elva'], ['your (plural)', 'lda', 'elda'], ['their', 'nta', 'inta']];
-export function qPossessed(word, stem) {
-  const w = plain(clean(word)), st = stem ? plain(clean(stem)).replace(/-$/, '') : w;
-  const vowel = /[aeiou]$/.test(w) && !(stem && /[^aeiou]$/.test(st));
-  return POSS.map(([who, v, c]) => ({ f: dots(vowel ? w + v : st + c), key: 'poss', who, gram: `singular, with “${who}”`, rule: ['q-poss-suffix'] }));
-}
-
-const SUBJ = [['I', 'n'], ['you (polite)', 'l'], ['he, she', 's'], ['we (not you)', 'lme'], ['we (you too)', 'lve'], ['you (plural)', 'lde'], ['they', 'nte']];
-export function qVerb(word) {
-  const v = plain(clean(word)).replace(/-$/, ''), out = [];
-  if (!v) return out;
-  if (v === 'na' || v === 'ná') return [
-    { f: 'ná', name: 'is', gram: 'present, 3rd person singular', rule: ['q-copula'] }, { f: 'nár', name: 'are', gram: 'present, plural', rule: ['q-copula', 'q-verb-plural'] },
-    { f: 'nauva', name: 'will be', gram: 'future', rule: ['q-copula', 'q-future'] }];
-  const kind = /a$/.test(v) ? 'a' : /u$/.test(v) ? 'u' : 'b';
-  const root = kind === 'b' ? v : v.slice(0, -1);
-  // The base vowel can lengthen only if one consonant follows it.
-  const longRoot = root.replace(/^([^aeiou]*(?:qu)?)([aeiou])((?:qu|[^aeiou]))$/, (m, a, b, c) => a + LONG[b] + c);
-  const aor = kind === 'b' ? v + 'e' : v, aorS = kind === 'b' ? v + 'i' : v;
-  const pres = kind === 'b' ? longRoot + 'a' : kind === 'a' ? longRoot + 'ea' : longRoot + 'ua';
-  const fut = kind === 'u' ? root + 'úva' : /uv$/.test(root) ? root + 'ua' : /v$/.test(root) ? root.slice(0, -1) + 'uva' : root + 'uva';
-  const add = (f, name, gram, rule, note) => out.push({ f: dots(f), name, gram, rule, note });
-  add(aor, 'simple present', 'aorist, singular', ['q-aorist']);
-  add(aorS + 'r', 'simple present, plural', 'aorist, plural', ['q-aorist', 'q-verb-plural']);
-  for (const [who, e] of SUBJ) add(aorS + e, `simple present: ${who}`, `aorist, with “${who}”`, ['q-aorist', 'q-subject']);
-  add(pres, 'ongoing present', 'present, singular', ['q-present']);
-  add(pres + 'r', 'ongoing present, plural', 'present, plural', ['q-present', 'q-verb-plural']);
-  add(fut, 'future', 'future, singular', ['q-future']);
-  add(fut + 'r', 'future, plural', 'future, plural', ['q-future', 'q-verb-plural']);
-  for (const [who, e] of SUBJ) add(fut + e, `future: ${who}`, `future, with “${who}”`, ['q-future', 'q-subject']);
-  if (kind !== 'u') add(root.replace(/y$/, '') + 'ie', 'gerund', 'gerund, “-ing”', ['q-gerund']);
-  return out;
-}
-
-export function qAdj(word) {
-  const w = plain(clean(word));
-  const pl = /ea$/.test(w) ? w.slice(0, -2) + 'ie' : /a$/.test(w) ? w.slice(0, -1) + 'e' : /e$/.test(w) ? w.slice(0, -1) + 'i' : /[^aeiou]$/.test(w) ? w + 'i' : null;
-  const out = [{ f: clean(word), name: 'singular', gram: 'singular', rule: ['q-adjective'] }];
-  if (pl) out.push({ f: dots(pl), name: 'plural', gram: 'plural', rule: ['q-adjective', 'q-plural'] });
-  return out;
-}
-
 // ---- Sindarin
 const CL = /^(bl|br|dr|gl|gr|gw)/;
 /** kind: soft | nasal | stop | mixed. old: 'mb-' | 'nd-' | 'ng-' marks an ancient nasalized stop. */

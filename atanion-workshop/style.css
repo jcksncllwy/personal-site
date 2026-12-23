@@ -66,3 +66,8 @@ details > summary { cursor: pointer; padding: .4rem 0; font-weight: 600; } .rule
 .card.export .w { grid-template-columns: 8em 1fr 6.4em; gap: 0 .9em; } .card.export .d { grid-column: 2; grid-row: 1; } .card.export .s { grid-column: 3; text-align: right; }
 @media (max-width: 60rem) { .build { grid-template-columns: minmax(0, 1fr); } .preview { position: static; max-height: none; } }
 @media (max-width: 30rem) { .grid2 { grid-template-columns: 1fr; } }
+
+.tabs.small { flex-wrap: wrap; } .tabs.small button { min-height: 2.5rem; padding: .35rem .75rem; font-weight: 500; } .seg { display: grid; gap: .25rem; } .lab { font-size: .875rem; font-weight: 600; }
+.box h2.big { font: 700 1.7rem/1.2 "Gentium Book", serif; } .box select { text-overflow: ellipsis; }
+.steps { list-style: none; margin: .35rem 0 0; padding: 0; } .steps li { display: grid; grid-template-columns: minmax(6rem, 35%) 1fr; gap: .75rem; padding: .4rem 0; border-top: 1px solid var(--line); } .steps b { font: 700 1.1rem/1.4 "Gentium Book", serif; }
+.warnline { color: var(--warn); } details.box { display: block; } details.box > * + * { margin-top: .75rem; }
