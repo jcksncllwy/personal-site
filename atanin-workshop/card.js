@@ -1,5 +1,5 @@
 // The card (used for both the live page and the PNG) and the PNG painter.
-import { elvish, english } from './transcribe.js?v=edec19d2';
+import { elvish, english } from './transcribe.js?v=60867df0';
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -51,7 +51,7 @@ export function renderCard(card, rules, { links = true } = {}) {
         h('span', { class: 's ' + (LABEL[w.label] ? w.label : 'adapted') }, LABEL[w.label] || LABEL.adapted))),
       b.note ? h('p', { class: 'n' }, inline(b.note)) : null)),
     h('footer', {}, h('p', {}, h('b', {}, 'Before you get it inked: '), 'these are modern translations, not lines Tolkien wrote. Other versions are possible, so get a second opinion.'),
-      h('p', {}, 'Vocabulary and grammar: Eldamo and its Quenya course, by Paul Strack, CC BY 4.0. Elvish spelling in Tengwar: Glǽmscribe. ', card.source ? `English quotation: ${card.source}. ` : '', 'Made with jacksoncallaway.com/atanion-workshop')));
+      h('p', {}, 'Vocabulary and grammar: Eldamo and its Quenya course, by Paul Strack, CC BY 4.0. Elvish spelling in Tengwar: Glǽmscribe. ', card.source ? `English quotation: ${card.source}. ` : '', 'Made with jacksoncallaway.com/atanin-workshop')));
 }
 
 /** Lay the card out at 1200px, then paint its text and boxes onto a canvas. */

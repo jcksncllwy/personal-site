@@ -1,10 +1,11 @@
-import * as G from './grammar.js?v=edec19d2';
-import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=edec19d2';
-import * as Q from './quenya.js?v=edec19d2';
-import { review, links, facts, describes, canBe } from './agree.js?v=edec19d2';
+import * as G from './grammar.js?v=60867df0';
+import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=60867df0';
+import * as Q from './quenya.js?v=60867df0';
+import { review, links, facts, describes, canBe } from './agree.js?v=60867df0';
 
 const $main = document.getElementById('main'), $toast = document.getElementById('toast');
-const get = u => fetch(u + '?v=edec19d2').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+const get = u => fetch(u + '?v=60867df0').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+// The key keeps the site's first name, so drafts saved before the rename still open.
 const lex = {}, STORE = 'atanion-workshop';
 let rules, sources, signs, timer;
 const toast = t => { $toast.textContent = t; clearTimeout(timer); timer = setTimeout(() => $toast.textContent = '', 3500); };
@@ -62,7 +63,7 @@ async function view(c, shared) {
     h('div', { class: 'row' }, h('button', { class: 'main', onclick: () => png(c) }, 'Save image'), h('button', { onclick: async () => { await navigator.clipboard.writeText(location.href); toast('Link copied'); } }, 'Copy link'), h('button', { onclick: copy }, 'Edit a copy')),
     h('div', { class: 'cardwrap' }, renderCard(c, rules)),
     used.length ? [h('h2', {}, 'Rules used'), h('div', { class: 'box' }, used.map(r => ruleBox(r)))] : null));
-  document.title = `${c.phrase} · Atanion Workshop`;
+  document.title = `${c.phrase} · Atanin Workshop`;
 }
 
 // ---------- builder
@@ -313,7 +314,7 @@ async function edit(id) {
     h('button', { onclick: async () => { const u = `${location.origin}${location.pathname}#/share/${await pack(c)}`; await navigator.clipboard.writeText(u); toast('Link copied. Anyone with it can see this draft.'); } }, 'Copy share link'),
     h('button', { onclick: () => { const o = structuredClone(c); o.id = slug(c.phrase); download(new Blob([JSON.stringify(o, null, 1)], { type: 'application/json' }), o.id + '.json'); } }, 'Save card file'));
   show(h('div', { class: 'build' }, left, h('div', { class: 'preview' }, bar, wrap)));
-  all(); document.title = `${c.phrase} · Atanion Workshop`;
+  all(); document.title = `${c.phrase} · Atanin Workshop`;
 }
 
 function rulesPage() {
@@ -327,11 +328,11 @@ function about() {
     h('p', {}, 'Vocabulary, grammar and rule quotations: ', a('https://eldamo.org/', 'Eldamo'), ' and ', a('/readable-eldamo/', 'Eldamo Introductory Quenya'), ' by Paul Strack, ', a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), '. The word lists are a shortened version of his data, and page numbers follow the editions he cites (for The Lord of the Rings, the 50th anniversary one-volume edition).'),
     h('p', {}, 'Elvish transcription: ', a('https://github.com/BenTalagan/glaemscribe', 'Glǽmscribe'), ' by Benjamin Babut, AGPL. The English transcription is a simple spelling-based one, so check unusual words.'),
     h('p', {}, 'Fonts: Tengwar Keys, modified from Alcarin Tengwar by Toshi Omagari, and Gentium Book by SIL, both under the Open Font License.'),
-    h('p', {}, 'The workshop is open source under the ', a('https://www.gnu.org/licenses/agpl-3.0.html', 'AGPL 3.0'), '. ', a('https://github.com/jcksncllwy/personal-site/tree/main/atanion-workshop', 'Get the code'), '.')));
+    h('p', {}, 'The workshop is open source under the ', a('https://www.gnu.org/licenses/agpl-3.0.html', 'AGPL 3.0'), '. ', a('https://github.com/jcksncllwy/personal-site/tree/main/atanin-workshop', 'Get the code'), '.')));
 }
 
 async function route() {
-  document.title = 'Atanion Workshop';
+  document.title = 'Atanin Workshop';
   const [, page, ...rest] = location.hash.split('/'), arg = rest.join('/');
   try {
     if (!rules) [rules, sources, signs] = await Promise.all([get('data/rules.json'), get('data/sources.json'), get('data/signs.json')]), setSources(sources);
