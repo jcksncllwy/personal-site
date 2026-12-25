@@ -1,10 +1,10 @@
-import * as G from './grammar.js?v=60867df0';
-import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=60867df0';
-import * as Q from './quenya.js?v=60867df0';
-import { review, links, facts, describes, canBe } from './agree.js?v=60867df0';
+import * as G from './grammar.js?v=32acfd0a';
+import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=32acfd0a';
+import * as Q from './quenya.js?v=32acfd0a';
+import { review, links, facts, describes, canBe } from './agree.js?v=32acfd0a';
 
 const $main = document.getElementById('main'), $toast = document.getElementById('toast');
-const get = u => fetch(u + '?v=60867df0').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+const get = u => fetch(u + '?v=32acfd0a').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
 // The key keeps the site's first name, so drafts saved before the rename still open.
 const lex = {}, STORE = 'atanion-workshop';
 let rules, sources, signs, timer;
@@ -326,7 +326,7 @@ function about() {
   show(h('div', { class: 'narrow' }, h('h1', {}, 'About'),
     h('p', {}, 'The workshop helps a person build a translation. It suggests words and forms and shows where each comes from, but it doesn’t translate for you, and it can be wrong. Have someone who knows the language check anything permanent.'),
     h('p', {}, 'Vocabulary, grammar and rule quotations: ', a('https://eldamo.org/', 'Eldamo'), ' and ', a('/readable-eldamo/', 'Eldamo Introductory Quenya'), ' by Paul Strack, ', a('https://creativecommons.org/licenses/by/4.0/', 'CC BY 4.0'), '. The word lists are a shortened version of his data, and page numbers follow the editions he cites (for The Lord of the Rings, the 50th anniversary one-volume edition).'),
-    h('p', {}, 'Elvish transcription: ', a('https://github.com/BenTalagan/glaemscribe', 'Glǽmscribe'), ' by Benjamin Babut, AGPL. The English transcription is a simple spelling-based one, so check unusual words.'),
+    h('p', {}, 'Tengwar: our own transcriber, written from Tolkien’s usage. Quenya follows Appendix E and his Namárië (', h('i', {}, 'The Road Goes Ever On'), '); Sindarin follows the King’s Letter (', h('i', {}, 'Sauron Defeated'), ', p. 131); English follows the title page of ', h('i', {}, 'The Lord of the Rings'), ' and his letters. It reproduces the first two word for word. Tolkien varied his own spelling, so other versions can be right too, and English words with unusual spelling need a check. Our guides to his manuscripts were ', a('https://at.boktypografen.se/tengwar.htm', 'Amanyë Tenceli'), ' and ', a('https://glaemscrafu.jrrvf.com/english/index.html', 'Glǽmscrafu'), '.'),
     h('p', {}, 'Fonts: Tengwar Keys, modified from Alcarin Tengwar by Toshi Omagari, and Gentium Book by SIL, both under the Open Font License.'),
     h('p', {}, 'The workshop is open source under the ', a('https://www.gnu.org/licenses/agpl-3.0.html', 'AGPL 3.0'), '. ', a('https://github.com/jcksncllwy/personal-site/tree/main/atanin-workshop', 'Get the code'), '.')));
 }

@@ -1,6 +1,6 @@
 // Quenya: a dictionary entry plus choices (a "spec") in, a finished form with its build steps out.
 // Nothing here is final: every form is a suggestion the person can override. Rules: data/rules.json.
-import { clean, dots, isLong } from './grammar.js?v=60867df0';
+import { clean, dots, isLong } from './grammar.js?v=32acfd0a';
 
 const LONG = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' }, SHORT = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' };
 const V = /[aeiou]$/, AV = 'aeiouáéíóú';
@@ -225,7 +225,7 @@ function noun(word, stem, s, set, gloss, add, done) {
   if (cs) { add(D(n, cs, false), caseText(cs), CASERULE[cs]); add(D(n, cs, true), 'The vowel lengthens in a long word', 'q-lengthen'); }
   let r = done('', '');
   if (cs === 'pos' && s.agr === 'pl') { add(D(n, cs, true).replace(/a$/, 'e'), '-ë, because the thing owned is plural', 'q-poss-agree'); r = done('', ''); }
-  if (stemmed && (n !== 'sg' || cs)) r.steps[1].t += `, on the stem ${spell(plain(respell(bs)).replace(/-$/, ''))}-`, r.stem = true;
+  if (stemmed && r.steps[1] && (n !== 'sg' || cs)) r.steps[1].t += `, on the stem ${spell(plain(respell(bs)).replace(/-$/, ''))}-`, r.stem = true;
   const c = CASE.find(x => x[0] === cs), m = (num === 'pl' || num === 'part' ? (num === 'part' ? 'some ' : '') : num === 'du' ? 'pair of ' : '') + (num === 'sg' ? gloss : many(gloss)), own = s.own && PERSON[s.own][1] ? PERSON[s.own][1] + ' ' : '';
   r.gram = `${cs ? caseName(cs) : 'nominative'} ${NUMNAME[num]}` + (own ? `, with “${own.trim()}”` : '');
   r.lit = cs === 'pos' ? own + m + '’s' : pre(cs) + own + m;
