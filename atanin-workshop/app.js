@@ -1,32 +1,21 @@
-import * as G from './grammar.js?v=32acfd0a';
-import { h, renderCard, toPNG, tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL } from './card.js?v=32acfd0a';
-import * as Q from './quenya.js?v=32acfd0a';
-import { review, links, facts, describes, canBe } from './agree.js?v=32acfd0a';
+import * as G from './grammar.js?v=af98dcee';
+import { h, renderCard, toPNG } from './card.js?v=af98dcee';
+import { tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL, ENGLISH } from './text.js?v=af98dcee';
+import { lex, newId, newKey, tidy, pos, KINDS, kindOf, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take as addWord, unspoken, blank, PRONOUN_TIP } from './builder.js?v=af98dcee';
+import * as Q from './quenya.js?v=af98dcee';
 
 const $main = document.getElementById('main'), $toast = document.getElementById('toast');
-const get = u => fetch(u + '?v=32acfd0a').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+const get = u => fetch(u + '?v=af98dcee').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
 // The key keeps the site's first name, so drafts saved before the rename still open.
-const lex = {}, STORE = 'atanion-workshop';
+const STORE = 'atanion-workshop';
 let rules, sources, signs, timer;
 const toast = t => { $toast.textContent = t; clearTimeout(timer); timer = setTimeout(() => $toast.textContent = '', 3500); };
 const drafts = () => { try { return JSON.parse(localStorage[STORE] || '{}'); } catch { return {}; } };
 const save = c => { const d = drafts(); d[c.id] = c; localStorage[STORE] = JSON.stringify(d); };
-const newId = () => 'd' + Date.now().toString(36);
 const show = (...k) => { $main.replaceChildren(...k); };
 const load = async l => lex[l] ??= await get(`data/lexicon-${l}.json`);
 const srcName = p => citation(p, sources);
 
-const SPEC = { t: ['n', 'v', 'a', 'p', 'x'], num: Q.NUM.map(x => x[0]), case: Q.CASE.map(x => x[0]), own: ['', ...Object.keys(Q.PERSON)], agr: ['', 'pl'], form: Q.TENSE.map(x => x[0]), subj: ['', ...Object.keys(Q.PERSON)], obj: ['', 's', 't'], deg: ['', 'int', 'sup'], adv: ['', '1'], per: Object.keys(Q.PERSON), kind: ['ind', 'pos', 'emp'] };
-const tidySpec = x => { if (!x || !SPEC.t.includes(x.t)) return null; const o = {}; for (const k in SPEC) if (SPEC[k].includes(x[k])) o[k] = x[k]; if (o.t === 'v' && !o.form || o.t === 'p' && !(o.per && o.kind)) return null; if (Array.isArray(x.a)) o.a = x.a.slice(0, 3).map(v => String(v).slice(0, 80)); return o; };
-const HAND = ['f', 'lit', 'gram', 'note', 'label', 'tw', 'cite', 'rules'], newKey = () => Math.random().toString(36).slice(2, 8);
-const tidySet = x => Object.fromEntries(Q.SETTINGS.flatMap(([k, , o]) => o.some(v => v[0] === x?.[k]) ? [[k, x[k]]] : []));
-/** Keep only known fields, as short strings: cards can arrive from links and files. */
-function tidy(c) {
-  const s = (v, n = 600) => typeof v === 'string' ? v.slice(0, n) : '', a = v => Array.isArray(v) ? v : [];
-  return { id: s(c.id, 60) || newId(), phrase: s(c.phrase, 300), source: s(c.source, 200), english: { spelling: s(c.english?.spelling, 300), tengwar: s(c.english?.tengwar) }, set: tidySet(c.set),
-    blocks: ['q', 's'].map(l => { const b = a(c.blocks).find(x => x?.lang === l) || {}; return { lang: l, note: s(b.note), tengwar: s(b.tengwar),
-      words: a(b.words).slice(0, 60).map(w => ({ f: s(w.f, 80), tw: s(w.tw, 80), lit: s(w.lit, 120), gram: s(w.gram, 160), note: s(w.note), label: s(w.label, 12), id: s(w.id, 12), p: s(w.p, 20), base: s(w.base, 80), old: s(w.old, 12), cite: a(w.cite).slice(0, 6).map(x => s(x, 40)), rules: a(w.rules).slice(0, 8).map(x => s(x, 40)), k: s(w.k, 8) || newKey(), role: ['subj', 'obj', '-'].includes(w.role) ? w.role : '', of: s(w.of, 8), ov: a(w.ov).filter(x => HAND.includes(x)), ...(tidySpec(w.spec) ? { spec: tidySpec(w.spec) } : {}) })) }; }) };
-}
 const pipe = async (bytes, S) => new Uint8Array(await new Response(new Blob([bytes]).stream().pipeThrough(S)).arrayBuffer());
 async function pack(c) { const b = await pipe(new TextEncoder().encode(JSON.stringify(c)), new CompressionStream('deflate-raw')); let s = ''; b.forEach(x => s += String.fromCharCode(x)); return btoa(s).replace(/\+/g, '-').replace(/\//g, '_').replace(/=+$/, ''); }
 async function unpack(t) { const b = Uint8Array.from(atob(t.replace(/-/g, '+').replace(/_/g, '/')), c => c.charCodeAt(0)); return JSON.parse(new TextDecoder().decode(await pipe(b, new DecompressionStream('deflate-raw')))); }
@@ -67,100 +56,6 @@ async function view(c, shared) {
 }
 
 // ---------- builder
-const POS = { n: 'Noun', v: 'Verb', adj: 'Adjective', adv: 'Adverb', pron: 'Pronoun', prep: 'Preposition', conj: 'Conjunction', name: 'Name', suf: 'Suffix', pref: 'Prefix', interj: 'Interjection', article: 'Definite article', cardinal: 'Number', ordinal: 'Ordinal number', particle: 'Particle' };
-const pos = p => POS[p] || POS[(p || '').split(' ')[0]] || 'Word';
-const shortGloss = g => (g || '').replace(/\[[^\]]*\]|\([^)]*\)|[⚠️*†?]/gu, '').split(/[,;]/)[0].trim();
-const fold = s => s.toLowerCase().normalize('NFD').replace(/[\u0300-\u036f¹²³⁴⁵⁶⁷⁸⁹()]/g, '').replace(/-$/, '');
-const IRREG = { man: 'men', woman: 'women', child: 'children', foot: 'feet', tooth: 'teeth', leaf: 'leaves', wolf: 'wolves', elf: 'elves', dwarf: 'dwarves', life: 'lives', knife: 'knives', people: 'peoples' };
-const many = m => m.replace(/([A-Za-z]+)$/, w => IRREG[w.toLowerCase()] || (/[^aeiou]y$/.test(w) ? w.slice(0, -1) + 'ies' : /(s|x|ch|sh)$/.test(w) ? w + 'es' : w + 's'));
-const nounish = p => /^n\b|name/.test(p), RANK = { tolkien: 0, adapted: 1, coined: 2 };
-const used = e => (e.r?.length || 0) + (e.f?.length || 0);   // well-attested words first
-const KINDS = [['', 'Any'], ['n', 'Noun'], ['v', 'Verb'], ['a', 'Adjective'], ['p', 'Pronoun'], ['o', 'Other']];
-const kindOf = e => /pron/.test(e.p) ? 'p' : { x: 'o' }[Q.typeOf(e.p)] || Q.typeOf(e.p);
-function search(list, q, kind) {
-  q = fold(q.trim()).replace(/^to /, ''); if (!q) return [];
-  const out = [], re = new RegExp(`(^|[^a-z])${q.replace(/[.*+?^${}()|[\]\\]/g, '\\$&')}([^a-z]|$)`);
-  for (const e of list) {
-    if (kind && kindOf(e) !== kind) continue;
-    const v = e._v ??= fold(e.v), g = e._g ??= fold(e.g).replace(/[*†⚠️]/gu, '');
-    const senses = e._s ??= g.split(/[,;]/).map(x => x.replace(/\[[^\]]*\]/g, '').trim().replace(/^to /, ''));
-    const i = senses.indexOf(q);
-    const s = v === q ? 0 : i === 0 ? 1 : i > 0 ? 2 : re.test(g) ? 4 : v.startsWith(q) ? 5 : q.length > 3 && g.includes(q) ? 7 : 9;
-    if (s < 9) out.push([s + RANK[e.b] * .8 + (e.p === 'name' && s ? 1.5 : 0) + (e.e ? .3 : 0) + (e.o ? .2 : 0), e]);
-  }
-  return out.sort((a, b) => a[0] - b[0] || used(b[1]) - used(a[1]) || a[1].v.length - b[1].v.length).slice(0, 40).map(x => x[1]);
-}
-/** Tengwar spelling where today's letters hide an older sound (þ, ñ). */
-function spelling(e, form) {
-  const t = e.t || '';
-  if (t === 'ñ-') return form.replace(/^n/i, 'ñ'); if (t === 'þ-') return form.replace(/^s/i, 'þ');
-  if (t === 'þ' && (e.v.match(/s/gi) || []).length === 1) return form.replace(/s/i, 'þ');
-  return '';
-}
-function formsOf(e, lang) {
-  if (lang === 's' && /article/.test(e.p)) return [{ f: 'i', name: 'the', gram: 'singular', rule: ['s-article'] }, { f: 'in', name: 'the, before a plural', gram: 'plural', rule: ['s-article'] }, { f: 'en', name: 'of the', gram: 'genitive', rule: ['s-mixed'] }];
-  const n = nounish(e.p), one = !/ /.test(e.v);
-  const f = !one ? [] : n ? G.sNoun(e.v, e.t) : /adj/.test(e.p) ? G.sAdj(e.v, e.t) : e.p === 'v' ? [] : G.sOther(e.v, e.t);
-  return f.length ? f : [{ f: G.clean(e.v).replace(/-$/, ''), name: 'as listed', gram: '', rule: [] }];
-}
-const norm = s => fold(s).replace(/[-·‘’']/g, '').replace(/k/g, 'c').replace(/ð/g, 'dh');
-function fill(e, x, lang) {
-  const base = G.clean(e.v), wrote = (e.f || []).find(a => norm(a[0]) === norm(x.f)), same = norm(x.f) === norm(base);
-  const label = e.b === 'tolkien' && !same && !wrote ? 'adapted' : e.b, m = e.p === 'name' ? base : shortGloss(e.g);
-  const pre = x.key && x.key !== 'poss' ? { gen: 'of ', dat: 'to ', all: 'to ', abl: 'from ', loc: 'in ', ins: 'with ' }[x.key.replace('pl', '')] || '' : '';
-  const lit = x.who ? `${x.who} ${m}` : pre + (nounish(e.p) && /plural/.test(x.gram) ? many(m) : m);
-  return { f: x.f, tw: spelling(e, x.f), lit, gram: [pos(e.p), x.gram].filter(Boolean).join(', '), label, id: e.i, p: e.p, base, old: lang === 's' ? e.t || '' : '',
-    note: `“${m[0]?.toUpperCase() || ''}${m.slice(1)}.”` + (same ? '' : ` From *${base}*.`) + (e.b === 'coined' ? ` Modern coinage${e.d ? ` from the root *${e.d}*` : ''}.` : e.e ? ` From Tolkien’s ${e.e} writing.` : '') + (e.o ? ` The name is ${e.o}${same ? '' : `; the ${LANG[lang]} form is added here`}.` : '') + (x.note ? ` ${x.note}` : ''),
-    cite: wrote && !same ? [wrote[2]] : (e.r || []).slice(0, 2).map(r => r[0]), rules: x.rule || [] };
-}
-/** Rebuild a Quenya word from its dictionary entry and choices, leaving hand-edited fields alone. */
-function derive(w, e, set) {
-  const s = w.spec, g = e.p === 'name' ? G.clean(e.v) : shortGloss(e.g), r = Q.build(e, s, set, g); if (!r) return false;
-  const base = G.clean(e.v), att = s.a, f = att ? att[0] : r.f, isBase = Q.same(f) === Q.same(base.replace(/-$/, ''));
-  const hit = att ? [att[0], att[2], att[1]] : (e.f || []).find(x => Q.same(x[0]) === Q.same(f));
-  const label = e.b !== 'tolkien' ? e.b : r.how === 'guess' || r.how === 'course' && !hit ? 'adapted' : hit || isBase || s.t === 'x' ? 'tolkien' : 'adapted';
-  const low = t => /^[A-Z][a-z]/.test(t) ? t[0].toLowerCase() + t.slice(1) : t, steps = att ? [] : r.steps.slice(1);
-  const said = s.t === 'p' ? r.lit : g, cap = said ? `“${said[0].toUpperCase()}${said.slice(1)}.”` : '';
-  const how = att && !isBase ? ` From *${base}*, in a form Tolkien wrote.` : steps.length && s.t !== 'x' ? ` Built from *${r.steps[0].f}*: ${steps.map(x => `*${x.f}* (${low(x.t)})`).join(', ')}.` : '';
-  const auto = { f, tw: spelling(e, f), lit: r.lit, gram: [s.t === 'p' ? 'Pronoun' : pos(e.p), att ? att[2] : r.gram].filter(Boolean).join(', '), label,
-    note: cap + how + (e.b === 'coined' ? ` Modern coinage${e.d ? ` from the root *${e.d}*` : ''}.` : e.e ? ` From Tolkien’s ${e.e} writing.` : '') + (e.o ? ` The name is ${e.o}${isBase ? '' : '; the Quenya form is added here'}.` : '') + (r.note && !att ? ' ' + r.note : ''),
-    cite: hit && !isBase ? [att ? att[1] : hit[2]] : (e.r || []).slice(0, 2).map(x => x[0]), rules: att ? [] : [...new Set(r.steps.map(x => x.r).filter(Boolean))].slice(0, 8) };
-  if (att) hit && (auto.cite = [att[1]]);
-  Object.assign(w, { id: e.i || '', p: e.p, base, old: '' });
-  for (const k of HAND) if (!w.ov.includes(k)) w[k] = auto[k];
-  return true;
-}
-/** The dictionary entry behind a word. Pronouns are looked up by form, since each person is its own entry. */
-function entryOf(w) {
-  if (w.spec?.t !== 'p') return lex.q.find(e => e.i === w.id);
-  const f = Q.build({ v: 'x' }, w.spec)?.f, b = Q.PERSON[w.spec.per][3], P = v => { const m = lex.q.filter(e => /pron/.test(e.p) && Q.same(e.v) === Q.same(v) && !/^-|-$/.test(e.v)); return m.find(e => !e.e) || m[0]; };
-  return (f && P(f)) || { ...(P(b) || { p: 'pron', b: 'adapted' }), v: b };
-}
-/** Older cards have finished text only: recover the choices, and keep any wording that differs. */
-function adopt(w, set) {
-  if (w.spec || !w.id) return; const e = lex.q.find(x => x.i === w.id); if (!e) return;
-  const g = Q.guess(e, w.f, set); if (!g) return;
-  const t = { ...w, spec: g, ov: [] }; if (!derive(t, entryOf(t) || e, set)) return;
-  w.spec = g; w.ov = HAND.filter(k => JSON.stringify(t[k] ?? '') !== JSON.stringify(w[k] ?? ''));
-}
-function checks(b, c) {
-  if (b.lang === 'q') return review(b.words, (i, ch) => () => { const w = b.words[i]; Object.assign(w.spec, ch); delete w.spec.a; w.ov = []; derive(w, entryOf(w), c.set); }, i => () => b.words.splice(i, 1));
-  const out = [], W = b.words;
-  W.forEach((w, i) => {
-    const prev = W[i - 1], warn = (t, fix) => out.push({ t, fix });
-    if (b.lang === 's' && prev && w.base && w.p !== 'v') {
-      const tr = G.TRIGGERS[prev.f.toLowerCase().replace(/[-·]/g, '')], many1 = prev.f.toLowerCase() === 'in' && !/plural/.test(w.gram), plural = many1 || /plural/.test(w.gram);
-      const adj = !tr && (/adj/.test(w.p) || /^([lmnt]|c|d)[íî]n$/.test(w.base)) && nounish(prev.p || '');
-      if ((tr && prev.f !== 'a') || adj) {
-        const kind = tr ? tr[0] : 'soft', src = plural ? G.sPlural(w.base) : w.base, want = G.mutate(src, kind, w.old);
-        if (norm(want) !== norm(w.f)) warn(many1 ? `“in” goes with a plural: ${w.base} becomes ${want}.` : `After “${prev.f}”, ${src} usually becomes ${want}.`, () => { w.f = want; if (many1) { w.gram = w.gram.replace('singular', 'plural'); w.rules = ['s-plural', ...w.rules]; w.lit = many(w.lit); } w.rules = [...new Set([...w.rules.filter(r => !/^s-(soft|nasal|stop|mixed)$/.test(r)), 's-' + kind, ...(tr ? [] : ['s-where'])])]; w.gram = w.gram.replace(/, \w+ mutation/, '') + `, ${kind} mutation`; if (w.label === 'tolkien') w.label = 'adapted'; });
-      }
-      if (prev.f.toLowerCase() === 'i' && plural) warn('The plural article is “in”. It shows as “i” only where nasal mutation has removed the n.');
-    }
-    if (!w.id && !/^\[/.test(w.f) && !w.rules.length) warn(`“${w.f || '(empty)'}” isn’t linked to a dictionary word.`);
-  });
-  return out;
-}
 
 async function edit(id) {
   const d = drafts()[id]; if (!d) { show(h('p', {}, 'That draft isn’t in this browser. ', h('a', { href: '#/' }, 'Back to cards'))); return; }
@@ -185,13 +80,14 @@ async function edit(id) {
     const y = scrollY;
     left.replaceChildren(...[
       h('div', { class: 'box' }, field('English phrase', c, 'phrase', { then: () => {} }), field('Where the quote is from (optional)', c, 'source', { ph: 'Arwen, The Return of the King' }),
+        pick('English spelling', ENGLISH, c.english.style, v => { c.english.style = v; c.english.tengwar = ''; all(); }),
         signEditor('Adjust the English Tengwar', () => englishTengwar(c), v => c.english.tengwar = v)),
       h('div', { class: 'tabs' }, ['q', 's'].map(l => h('button', { 'aria-pressed': String(l === lang), onclick: async () => { await load(l); lang = l; sel = -1; picking = true; entry = null; swap = null; query = ''; draw(); } }, LANG[l]))),
       h('div', { class: 'box' }, h('h2', {}, `${LANG[lang]} words`),
         b.words.length ? h('div', { class: 'words' }, b.words.map((x, i) => h('button', { 'aria-pressed': String(i === sel && !picking), onclick: async () => { sel = i; picking = false; swap = null; entry = lex[lang].find(e => e.i === x.id) || null; draw(); } }, x.f || '…', h('small', {}, x.lit)))) : h('p', { class: 'muted' }, 'No words yet. Pick an English word below, or search.'),
         h('div', { class: 'row' }, h('button', { onclick: () => { picking = true; entry = null; swap = null; sel = b.words.length; draw(); left.querySelector('.find')?.focus(); } }, 'Add a word'),
-          h('button', { onclick: () => { b.words.push({ f: '[is]', lit: '[is]', gram: 'No verb', note: `${LANG[lang]} ${lang === 's' ? 'normally leaves' : 'can leave'} out “is.”`, label: 'tolkien', cite: [], rules: [lang + '-copula'], k: newKey(), ov: [] }); all(); } }, 'Add an unspoken “is”'),
-          h('button', { onclick: () => { b.words.push({ f: '', lit: '', gram: '', note: '', label: 'adapted', cite: [], rules: [], k: newKey(), ov: [] }); sel = b.words.length - 1; picking = false; entry = null; all(); } }, 'Type a word myself'))),
+          h('button', { onclick: () => { b.words.push(unspoken(lang)); all(); } }, 'Add an unspoken “is”'),
+          h('button', { onclick: () => { b.words.push(blank()); sel = b.words.length - 1; picking = false; entry = null; all(); } }, 'Type a word myself'))),
       issues.length ? h('div', { class: 'box' }, h('h2', {}, 'Worth checking'), h('ul', { class: 'checks' }, issues.map(x => h('li', {}, h('span', { class: 'warn' }, x.t, x.rule ? [' ', ruleLink(x.rule)] : null), x.fix ? h('button', { onclick: () => { x.fix(); all(); } }, 'Apply') : null)))) : null,
       picking ? (entry ? entryBox(entry, null) : finder()) : w ? wordBox(b, w) : null,
       lang === 'q' && b.words.some(x => x.spec) ? settingsBox(b) : null,
@@ -205,68 +101,36 @@ async function edit(id) {
       res.replaceChildren(...r.map(e => h('li', {}, h('button', { onclick: () => lang === 'q' ? take(e) : (entry = e, draw()) }, h('b', {}, G.clean(e.v)), h('span', { class: 'tag ' + e.b }, LABEL[e.b]), h('span', { class: 'gl' }, `${e.o ? e.o + ' ' : ''}${pos(e.p).toLowerCase()} · ${e.g || 'no gloss'}`))))); };
     const inp = h('input', { class: 'find', type: 'search', placeholder: `English or ${LANG[lang]}`, 'aria-label': 'Search the dictionary', oninput: run }); inp.value = query;
     const kinds = h('div', { class: 'tabs small', role: 'group', 'aria-label': 'Kind of word' }, KINDS.map(([k, t]) => h('button', { 'aria-pressed': String(k === kind), onclick: () => { kind = k; draw(); } }, t)));
-    if (lang === 'q' && kind === 'p') return h('div', { class: 'box' }, h('h2', {}, 'Choose a pronoun'), kinds, h('p', { class: 'small muted' }, '“I eat” is usually one word: add the verb and choose who is acting there. “My ship” is also one word: add the noun and choose the owner.'),
+    if (lang === 'q' && kind === 'p') return h('div', { class: 'box' }, h('h2', {}, 'Choose a pronoun'), kinds, h('p', { class: 'small muted' }, PRONOUN_TIP),
       h('div', { class: 'forms' }, Object.entries(Q.PERSON).map(([k, P]) => h('button', { onclick: () => take(null, { t: 'p', per: k, kind: 'ind', case: '', num: 'sg' }) }, h('b', {}, P[3]), h('small', {}, P[2])))));
     const box = h('div', { class: 'box' }, h('h2', {}, swap ? `Replace ${swap.f}` : 'Find a word'), kinds, h('div', { class: 'chips' }, [...new Set(c.phrase.toLowerCase().match(/[\p{L}’']+/gu) || [])].map(t => h('button', { onclick: () => { inp.value = t; run(); } }, t))), inp, count, res);
     run(); return box;
   }
 
-  /** Add a Quenya word (or swap one), keeping the choices that still make sense. */
   function take(e, spec) {
-    const b = block(), old = swap, n = old || { k: newKey(), role: '', of: '' }, st = spec || Q.start(e);
-    if (old?.spec && old.spec.t === st.t && !spec) { Object.assign(st, old.spec); delete st.a; }
-    Object.assign(n, { spec: st, ov: [], id: e?.i || '' });
-    derive(n, spec ? entryOf(n) : e, c.set) || (n.spec = Q.start(e), derive(n, e, c.set));
-    if (!old) { b.words.push(n); sel = b.words.length - 1; } else sel = b.words.indexOf(old);
-    picking = false; swap = null; entry = spec ? null : e; query = ''; all();
+    sel = addWord(block().words, e, spec, c.set, swap); picking = false; swap = null; entry = spec ? null : e; query = ''; all();
   }
   const ruleLink = id => { const r = rules.find(x => x.id === id); return r ? h('a', { class: 'small', href: r.src.url, target: '_blank', rel: 'noopener', title: r.quote[0] }, r.title) : null; };
   const pick = (label, opts, val, on, o = {}) => { const el = h('select', { onchange: () => on(el.value) }, opts.map(([k, t, dis]) => h('option', { value: k, disabled: !!dis }, t))); el.value = val ?? ''; return h('label', { class: o.wide ? 'wide' : '' }, label, el); };
   const seg = (label, opts, val, on) => h('div', { class: 'wide seg' }, h('span', { class: 'lab' }, label), h('div', { class: 'tabs small', role: 'group', 'aria-label': label }, opts.map(([k, t]) => h('button', { 'aria-pressed': String((val ?? '') === k), onclick: () => on(k) }, t))));
+  const control = (x, on) => (x.kind === 'seg' ? seg : pick)(x.label, x.options.map(o => [o.v, o.t, o.off]), x.value, on, { wide: x.wide });
 
-  /** The form controls for a Quenya word. Each option shows the form it would give. */
+  /** The form controls for a Quenya word. */
   function formBox(b, w) {
-    const e = entryOf(w), s = w.spec; if (!e) return null;
-    const set = ch => { Object.assign(s, ch); delete s.a; w.ov = []; if (!derive(w, entryOf(w), c.set)) { Object.assign(s, { form: 'aor', subj: '', obj: '', num: 'sg', kind: 'ind' }); derive(w, entryOf(w), c.set); } all(); };
-    const would = ch => { const x = { ...s, ...ch }; delete x.a; return Q.build(e, x, c.set)?.f; };
-    const opt = (list, key) => list.map(([k, t]) => { const f = would({ [key]: k }); return [k, f ? `${t} · ${f}` : `${t} (no such form)`, !f]; });
-    const people = i => ['', ...Object.keys(Q.PERSON).filter(k => Q.PERSON[k][i])], L = links(b.words), i = b.words.indexOf(w);
-    const ctl = [];
-    if (s.t === 'n') {
-      ctl.push(seg('How many', Q.NUM, s.num, v => set({ num: v })), pick('Case', Q.CASE.map(([k, t, m]) => { const f = would({ case: k }); return [k, `${t}${m ? ` “${m}”` : ''} · ${f}`]; }), s.case, v => set({ case: v, agr: '' })),
-        pick('Owner', people(1).map(k => [k, k ? `${Q.PERSON[k][1]} · ${would({ own: k })}` : 'None']), s.own, v => set({ own: v })));
-      if (s.case === 'pos') ctl.push(pick('The thing owned is', opt([['', 'Not plural'], ['pl', 'Plural']], 'agr'), s.agr, v => set({ agr: v }), { wide: true }));
-    } else if (s.t === 'v') {
-      ctl.push(pick('Form', opt(Q.TENSE, 'form'), s.form, v => set({ form: v, ...(Q.FINITE.includes(v) ? {} : { subj: '', obj: '', num: 'sg', case: '' }) }), { wide: true }));
-      if (Q.FINITE.includes(s.form)) {
-        ctl.push(pick('Who is acting', [['sg', `A noun, singular · ${would({ subj: '', num: 'sg' })}`], ['pl', `A noun, plural · ${would({ subj: '', num: 'pl' })}`], ['du', `A noun, a pair · ${would({ subj: '', num: 'du' })}`], ...Object.keys(Q.PERSON).map(k => ['@' + k, `“${Q.PERSON[k][0]}” · ${would({ subj: k, num: 'sg' })}`])], s.subj ? '@' + s.subj : s.num || 'sg', v => set(v[0] === '@' ? { subj: v.slice(1), num: 'sg' } : { subj: '', num: v })),
-          pick('Object ending', opt([['', 'None'], ['s', '“him, her, it”'], ['t', '“them”']], 'obj'), s.obj, v => set({ obj: v })));
-      } else if (s.form === 'act' || s.form === 'pas') ctl.push(seg('Describes', [['sg', 'One'], ['pl', 'Plural']], s.num, v => set({ num: v })));
-      else if (s.form === 'ger') ctl.push(pick('Case', opt(Q.CASE, 'case'), s.case, v => set({ case: v }), { wide: true }));
-    } else if (s.t === 'a') {
-      ctl.push(seg('Strength', Q.DEGREE, s.deg, v => set({ deg: v })), seg('Used as', [['sg', 'Singular'], ['pl', 'Plural'], ['adv', 'Adverb']], s.adv ? 'adv' : s.num, v => set(v === 'adv' ? { adv: '1', num: 'sg' } : { adv: '', num: v })));
-    } else if (s.t === 'p') {
-      ctl.push(pick('Person', Object.entries(Q.PERSON).map(([k, P]) => [k, `${P[2]} · ${P[3]}`]), s.per, v => set({ per: v, ...(Q.PERSON[v][8] ? {} : { kind: 'ind' }) })), pick('Kind', opt([['ind', 'Separate word'], ['pos', 'Owner'], ['emp', 'Emphatic']], 'kind'), s.kind, v => set({ kind: v, case: '', num: 'sg' })));
-      if (s.kind === 'ind') ctl.push(pick('Case', opt(Q.CASE.filter(x => x[0] !== 'gen' && x[0] !== 'pos'), 'case'), s.case, v => set({ case: v }), { wide: true }));
-      if (s.kind === 'pos') ctl.push(seg('The thing owned is', [['sg', 'Singular'], ['pl', 'Plural']], s.num, v => set({ num: v })));
-    }
-    const F = b.words.map(facts), f = F[i], role = [], name = j => b.words[j].f;
-    if (describes(f)) role.push(pick('Describes', [['', L[i].auto ? `Automatic: ${name(L[i].to)}` : 'Automatic'], ...b.words.map((x, j) => [x.k, x.f, j]).filter(x => x[2] !== i && ['n', 'p'].includes(F[x[2]].t)).map(x => [x[0], x[1]]), ['-', 'Nothing here']], w.of, v => { w.of = v; all(); }, { wide: true }));
-    if (canBe(f)) role.push(pick('Role in the sentence', [['', 'Automatic' + (L.some(x => x.auto && x.subj === i) ? ': subject' : '')], ['subj', 'Subject: who or what is acting'], ['obj', 'Object: what is acted on'], ['-', 'Neither']], w.role, v => { w.role = v; all(); }, { wide: true }));
-    if (L[i].subj != null) role.push(h('p', { class: 'wide small' }, `Subject: ${name(L[i].subj)}${L[i].auto ? ' (worked out from word order; to change it, set the role on that word)' : ''}`));
-    const r = Q.build(e, s, c.set), alts = Q.wrote(e, s).map(x => [Q.respell(x[0]), x[2], x[1]]).filter((x, j, A) => x[0] && Q.same(x[0]) !== Q.same(r?.f || '') && A.findIndex(y => y[0] === x[0]) === j).slice(0, 5);
+    const i = b.words.indexOf(w), p = panel(b.words, i, c.set); if (!p) return null;
+    const draws = list => h('div', { class: 'grid2' }, list.map(x => control(x, v => { choose(b.words, i, c.set, x.id, v); all(); })));
     return h('div', { class: 'box' }, h('div', { class: 'row' }, h('h2', { class: 'big', style: 'flex:1' }, w.f), h('span', { class: 'tag ' + w.label }, LABEL[w.label])),
-      h('p', { class: 'muted' }, s.t === 'p' ? 'Pronoun' : `${pos(e.p)}: ${e.g || G.clean(e.v)}`),
-      ctl.length ? h('div', { class: 'grid2' }, ctl) : h('p', { class: 'small muted' }, 'This kind of word doesn’t change its form.'),
-      s.a ? h('p', { class: 'small' }, `Using a form Tolkien wrote (${srcName(s.a[1])}). Choosing anything above goes back to the built form.`)
-        : r?.steps.length > 1 ? h('div', {}, h('h3', {}, 'How it’s built'), h('ol', { class: 'steps' }, r.steps.map(x => h('li', {}, h('b', {}, x.f), h('span', {}, x.t, x.r ? [' ', ruleLink(x.r)] : null))))) : null,
-      r?.how === 'guess' && !s.a ? h('p', { class: 'small warnline' }, 'Quenya past tenses are irregular, and Tolkien left none for this verb. This is a guess.') : null,
-      alts.length ? h('div', { class: 'forms' }, h('h3', {}, 'Tolkien also wrote'), alts.map(x => h('button', { 'aria-pressed': String(s.a?.[0] === x[0]), onclick: () => { s.a = x; w.ov = []; derive(w, e, c.set); all(); } }, h('b', {}, x[0]), h('small', {}, srcName(x[1]))))) : null,
-      role.length ? h('div', { class: 'grid2' }, role) : null,
-      h('div', { class: 'row' }, h('button', { onclick: () => { swap = w; picking = true; entry = null; kind = kindOf(e); draw(); left.querySelector('.find')?.focus(); } }, 'Choose a different word')));
+      h('p', { class: 'muted' }, p.about),
+      p.controls.length ? draws(p.controls) : h('p', { class: 'small muted' }, 'This kind of word doesn’t change its form.'),
+      p.using ? h('p', { class: 'small' }, `Using a form Tolkien wrote (${srcName(p.using)}). Choosing anything above goes back to the built form.`)
+        : p.steps.length ? h('div', {}, h('h3', {}, 'How it’s built'), h('ol', { class: 'steps' }, p.steps.map(x => h('li', {}, h('b', {}, x.f), h('span', {}, x.t, x.rule ? [' ', ruleLink(x.rule)] : null))))) : null,
+      p.guess ? h('p', { class: 'small warnline' }, p.guess) : null,
+      p.alts.length ? h('div', { class: 'forms' }, h('h3', {}, 'Tolkien also wrote'), p.alts.map(x => h('button', { 'aria-pressed': String(x.on), onclick: () => { useAlt(w, x.a, c.set); all(); } }, h('b', {}, x.f), h('small', {}, srcName(x.src))))) : null,
+      p.roles.length || p.roleNote ? h('div', {}, p.roles.length ? draws(p.roles) : null, p.roleNote ? h('p', { class: 'small' }, p.roleNote) : null) : null,
+      h('div', { class: 'row' }, h('button', { onclick: () => { swap = w; picking = true; entry = null; kind = kindOf(p.entry); draw(); left.querySelector('.find')?.focus(); } }, 'Choose a different word')));
   }
   function settingsBox(b) {
-    const on = (k, v) => { c.set[k] = v; b.words.forEach(w => { const e = w.spec && entryOf(w); if (e) derive(w, e, c.set); }); all(); };
+    const on = (k, v) => { c.set[k] = v; settle(b.words, c.set); all(); };
     return h('details', { class: 'box', open: settingsOpen, ontoggle: ev => settingsOpen = ev.currentTarget.open }, h('summary', {}, 'Where experts differ'), h('p', { class: 'small muted' }, 'These apply to the whole translation and are saved with the card.'),
       Q.SETTINGS.map(([k, t, o, r]) => h('div', {}, pick(t, o, c.set[k] ?? o[0][0], v => on(k, v)), h('p', { class: 'small' }, ruleLink(r)))));
   }

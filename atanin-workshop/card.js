@@ -1,5 +1,5 @@
 // The card (used for both the live page and the PNG) and the PNG painter.
-import { elvish, english } from './transcribe.js?v=32acfd0a';
+import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, wordUrl, citation } from './text.js?v=af98dcee';
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -11,22 +11,7 @@ export function h(tag, props, ...kids) {
   el.append(...kids.flat(9).filter(k => k != null && k !== false));
   return el;
 }
-export const LANG = { q: 'Quenya', s: 'Sindarin' };
-export const LABEL = { tolkien: 'From Tolkien', adapted: 'Adapted', coined: 'Modern coinage' };
-const MEANS = { tolkien: 'The word or rule appears in his own writing.', adapted: 'His word, used in a way or form he didn’t write down.', coined: 'Made by fans from his roots and sound rules.' };
 const safeUrl = u => /^(https:\/\/|\/readable-eldamo\/)/.test(u) ? u : null;
-
-export const sentence = b => { const s = b.words.filter(w => w.f && !/^\[/.test(w.f)).map(w => w.f).join(' '); return s && s[0].toUpperCase() + s.slice(1); };
-export const tengwar = b => b.tengwar || elvish(b.lang, b.words.filter(w => w.f && !/^\[/.test(w.f)).map(w => w.tw || w.f).join(' '));
-export const englishTengwar = card => card.english?.tengwar || english(card.english?.spelling || card.phrase);
-export const wordUrl = id => /^\d+$/.test(id || '') ? `https://eldamo.org/content/words/word-${id}.html` : null;
-let books = {};
-export const setSources = s => { books = s; };
-/** "PE17/15" -> "Parma Eldalamberon 17, p. 15" */
-export function citation(p) {
-  const [a, ...b] = p.split('/'), at = b.join('/');
-  return (books[a] || a) + (!at ? '' : /^\d/.test(at) && !/^\d{4}-/.test(at) && a !== 'Let' ? `, p. ${at}` : `, ${at}`);
-}
 
 export function renderCard(card, rules, { links = true } = {}) {
   const link = (url, ...t) => links && safeUrl(url || '') ? h('a', { href: url, target: '_blank', rel: 'noopener' }, ...t) : h('span', {}, ...t);
@@ -34,11 +19,11 @@ export function renderCard(card, rules, { links = true } = {}) {
   const labels = ['tolkien', 'adapted', 'coined'];
   const inline = s => (s || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map(p => /^\*\*.+\*\*$/.test(p) ? h('b', {}, p.slice(2, -2)) : /^\*.+\*$/.test(p) ? h('i', {}, p.slice(1, -1)) : p);
   return h('article', { class: 'card' },
-    h('header', {}, h('h1', {}, `“${card.phrase}”`), h('p', {}, 'Writing English in Tengwar changes the letters, not the language.')),
+    h('header', {}, h('h1', {}, `“${card.phrase}”`), h('p', {}, SAYS.head)),
     h('section', { class: 'en' }, h('h2', {}, 'English, written in Tengwar'), h('div', { class: 't' }, englishTengwar(card)),
-      h('p', {}, 'Read aloud, this is still the English sentence. That’s a transcription: a fine choice, but not Elvish.')),
+      h('p', {}, SAYS.english)),
     blocks.length ? h('section', {}, h('h2', {}, 'How to read the word notes'),
-      h('p', {}, 'Tolkien never finished his languages, so most translations mix his words with later fan work. Each word is labeled by where it comes from:'),
+      h('p', {}, SAYS.key),
       labels.map(l => h('div', { class: 'k' }, h('b', { class: l }, LABEL[l]), h('span', {}, MEANS[l])))) : null,
     blocks.map(b => h('section', {}, h('h2', {}, `Translated into ${LANG[b.lang]}`),
       h('div', { class: 't' }, tengwar(b)), h('p', { class: 'l', lang: b.lang === 'q' ? 'qya' : 'sjn' }, sentence(b)),
@@ -50,8 +35,8 @@ export function renderCard(card, rules, { links = true } = {}) {
             w.rules?.length ? ['Rule: ', w.rules.map((id, i) => { const r = rules.find(x => x.id === id); return r ? [i ? ', ' : '', link(r.src.url, r.title + (r.src.sec[0] === '§' ? ` (Quenya course ${r.src.sec})` : ' (Eldamo)'))] : null; })] : null) : null),
         h('span', { class: 's ' + (LABEL[w.label] ? w.label : 'adapted') }, LABEL[w.label] || LABEL.adapted))),
       b.note ? h('p', { class: 'n' }, inline(b.note)) : null)),
-    h('footer', {}, h('p', {}, h('b', {}, 'Before you get it inked: '), 'these are modern translations, not lines Tolkien wrote. Other versions are possible, so get a second opinion.'),
-      h('p', {}, 'Vocabulary and grammar: Eldamo and its Quenya course, by Paul Strack, CC BY 4.0. Tengwar spelling follows Tolkien’s manuscripts and Appendix E. ', card.source ? `English quotation: ${card.source}. ` : '', 'Made with jacksoncallaway.com/atanin-workshop')));
+    h('footer', {}, h('p', {}, h('b', {}, 'Before you get it inked: '), SAYS.ink),
+      h('p', {}, SAYS.credits(card.source))));
 }
 
 /** Lay the card out at 1200px, then paint its text and boxes onto a canvas. */

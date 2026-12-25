@@ -133,15 +133,27 @@ const E = table([
   ['nt', TINCO, NASAL], ['nd', ANDO, NASAL], ['nk', QUESSE, NASAL], ['nc', QUESSE, NASAL], ['mp', PARMA, NASAL], ['mb', UMBAR, NASAL], ['nch', CALMA, NASAL], ['nth', THULE, NASAL], ['mph', FORMEN, NASAL],
 ]);
 const BREVE = 0x53;
-function englishWord(w, V) {
+const Y_AS_VOWEL = 0x16, GH_STEM = 0x1F;
+/** cover: spelled as on the cover of The Fall of Númenor (2022). Each such line names the word it comes from. */
+function englishWord(w, V, cover = false) {
   if (w === 'the') return c(THE); if (w === 'of') return c(OF); if (w === 'and') return c(ANDO, NASAL);
   if (w === 'war') w = 'wor'; // DTS 5 writes both of these by sound
   if (w === 'history') w = 'histori';
   const here = w.match(/^(t?here|where)(in|by|of|after|fore|upon|to|with|as)$/);
-  if (here) return englishWord(here[1], V) + englishWord(here[2], V);
+  if (here) return englishWord(here[1], V, cover) + englishWord(here[2], V, cover);
   const o = writer(), end = w.length - 1; let i = 0;
   while (i < w.length) {
     const r = w.slice(i), ch = r[0], nx = r[1] || '';
+    if (cover) {
+      if (r === 'y' && i && !isV(w[i - 1])) { o.letter(Y_AS_VOWEL); i++; continue; }                              // by
+      if (r.startsWith('oo')) { o.vowel(V.o, true); i += 2; continue; }                                           // book
+      if (r.startsWith('gh') && i) { o.letter(GH_STEM); i += 2; continue; }                                       // brought
+      if (r.startsWith('ch') && K_CH.test(w)) { o.letter(QUESSE); o.drop(); o.raw(c(HALLA)); i += 2; continue; }  // Christopher
+      if (ch === 'h' && !isV(nx)) { o.drop(); o.raw(c(HALLA)); i++; continue; }                                   // John
+      if (r === 'r' && isV(w[i - 1] || '')) { o.letter(ROMEN); i++; continue; }                                   // together
+      const hook = r.match(/^([aeiou])s$/), before = w.slice(0, i).match(/(th|[tpdbmnw])$/);
+      if (hook && before && !o.held) { o.under(HOOK); o.under(hook[1] === 'a' ? 0x41 : V[hook[1]]); break; }      // was, this
+    }
     if (isV(ch) && !(ch === 'y' && isV(nx))) {
       // Silent final e: a dot under the letter before it.
       if (ch === 'e' && i === end && i > 1 && !o.held && (!isV(w[i - 1]) || w[i - 1] === 'y') && /[aeiouy]/.test(w.slice(0, i - 1).replace(/^y/, ''))) { o.under(DOT_BELOW); i++; continue; }
@@ -160,7 +172,7 @@ function englishWord(w, V) {
     if (/^n[ct]h/.test(r) === false && /^nc[eiy]/.test(r)) { o.letter(NUMEN); i++; continue; }
     const two = ch === nx && !/^cc[eiy]/.test(r) ? 1 : 0, after = r[1 + two] || '', D = two ? [DOUBLE] : [];
     if (ch === 'r') { o.letter(isV(after) && !(after === 'e' && i + 1 + two === end) ? ROMEN : ORE, ...D); i += 1 + two; continue; }
-    if (ch === 's' && nx !== 'h' && Z_WORDS.test(w) && i + 1 >= end) { o.letter(ESSE); i++; continue; } // DTS 5 is, as
+    if (!cover && ch === 's' && nx !== 'h' && Z_WORDS.test(w) && i + 1 >= end) { o.letter(ESSE); i++; continue; } // DTS 5 is, as
     if (ch === 's' && i === end && i > 0 && !o.held && !/[aeiouys]/.test(w[i - 1])) { o.raw(c(FLOURISH)); i++; continue; } // final -s after a letter
     if (ch === 'c' && /[eiy]/.test(nx)) { o.letter(SILME); i++; continue; }
     if (ch === 'y') { o.letter(ANNA); i++; continue; }
@@ -171,8 +183,9 @@ function englishWord(w, V) {
   }
   return o.end();
 }
-/** options.swap: dot for e and acute for i, as in DTS 10. The title page (DTS 5) has them the other way. */
-export function english(s, { swap = false } = {}) {
+/** options.swap: dot for e and acute for i, as in DTS 10. The title page (DTS 5) has them the other way.
+    options.style 'cover': as on the cover of The Fall of Númenor, which also swaps them. */
+export function english(s, { style = '', swap = style === 'cover' } = {}) {
   const V = swap ? { ...TEHTA, e: TEHTA.i, i: TEHTA.e } : TEHTA;
-  return text(s.replace(/-/g, ' '), w => englishWord(w, V)).replaceAll(c(OF) + ' ' + c(THE), c(OF, DOUBLE)); // “of the”
+  return text(s.replace(/-/g, ' '), w => englishWord(w, V, style === 'cover')).replaceAll(c(OF) + ' ' + c(THE), c(OF, DOUBLE)); // “of the”
 }
