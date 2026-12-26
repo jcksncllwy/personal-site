@@ -1,11 +1,11 @@
-import * as G from './grammar.js?v=c984e2c4';
-import { h, renderCard, toPNG, TENG } from './card.js?v=c984e2c4';
-import { tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL, ENGLISH } from './text.js?v=c984e2c4';
-import { lex, newId, newKey, tidy, pos, KINDS, kindOf, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take as addWord, unspoken, blank, PRONOUN_TIP } from './builder.js?v=c984e2c4';
-import * as Q from './quenya.js?v=c984e2c4';
+import * as G from './grammar.js?v=3c32551c';
+import { h, renderCard, toPNG, TENG } from './card.js?v=3c32551c';
+import { tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL, ENGLISH } from './text.js?v=3c32551c';
+import { lex, newId, newKey, tidy, pos, KINDS, kindOf, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take as addWord, unspoken, blank, PRONOUN_TIP } from './builder.js?v=3c32551c';
+import * as Q from './quenya.js?v=3c32551c';
 
 const $main = document.getElementById('main'), $toast = document.getElementById('toast');
-const get = u => fetch(u + '?v=c984e2c4').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+const get = u => fetch(u + '?v=3c32551c').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
 // The key keeps the site's first name, so drafts saved before the rename still open.
 const STORE = 'atanion-workshop';
 let rules, sources, signs, timer;

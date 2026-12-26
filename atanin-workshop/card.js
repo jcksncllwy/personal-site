@@ -1,5 +1,5 @@
 // The card (used for both the live page and the PNG) and the PNG painter.
-import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, wordUrl, citation } from './text.js?v=c984e2c4';
+import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, wordUrl, citation } from './text.js?v=3c32551c';
 /** Language tags for text in Tengwar: ISO 15924 calls the script Teng. */
 export const TENG = { en: 'en-Teng', q: 'qya-Teng', s: 'sjn-Teng' };
 export function h(tag, props, ...kids) {

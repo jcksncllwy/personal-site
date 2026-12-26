@@ -1,6 +1,6 @@
 // Quenya: a dictionary entry plus choices (a "spec") in, a finished form with its build steps out.
 // Nothing here is final: every form is a suggestion the person can override. Rules: data/rules.json.
-import { clean, dots, isLong } from './grammar.js?v=c984e2c4';
+import { clean, dots, isLong } from './grammar.js?v=3c32551c';
 
 const LONG = { a: 'á', e: 'é', i: 'í', o: 'ó', u: 'ú' }, SHORT = { á: 'a', é: 'e', í: 'i', ó: 'o', ú: 'u' };
 const V = /[aeiou]$/, AV = 'aeiouáéíóú';

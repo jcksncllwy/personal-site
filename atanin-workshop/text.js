@@ -1,5 +1,5 @@
 // What a card says, without any page: sentences, Tengwar, labels and citations.
-import { elvish, english } from './transcribe.js?v=c984e2c4';
+import { elvish, english } from './transcribe.js?v=3c32551c';
 export const LANG = { q: 'Quenya', s: 'Sindarin' };
 export const LABEL = { tolkien: 'From Tolkien', adapted: 'Adapted', coined: 'Modern coinage' };
 export const MEANS = { tolkien: 'The word or rule appears in his own writing.', adapted: 'His word, used in a way or form he didn’t write down.', coined: 'Made by fans from his roots and sound rules.' };

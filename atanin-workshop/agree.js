@@ -1,5 +1,5 @@
 // Who does what in a Quenya sentence, and whether the endings agree.
-import { build, FINITE } from './quenya.js?v=c984e2c4';
+import { build, FINITE } from './quenya.js?v=3c32551c';
 
 /** What a word is, from its saved choices, or read from its grammar line if it was typed by hand. */
 export function facts(w) {
