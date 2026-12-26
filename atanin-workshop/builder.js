@@ -1,9 +1,9 @@
 // The word builder without its page: finding words, building them from choices, checking
 // the sentence, and describing the controls to show. The website and the app both draw these.
-import * as G from './grammar.js?v=af98dcee';
-import * as Q from './quenya.js?v=af98dcee';
-import { review, links, facts, describes, canBe } from './agree.js?v=af98dcee';
-import { LANG, ENGLISH } from './text.js?v=af98dcee';
+import * as G from './grammar.js?v=c984e2c4';
+import * as Q from './quenya.js?v=c984e2c4';
+import { review, links, facts, describes, canBe } from './agree.js?v=c984e2c4';
+import { LANG, ENGLISH } from './text.js?v=c984e2c4';
 
 /** The dictionaries, by language. Whoever starts the builder fills these in. */
 export const lex = {};

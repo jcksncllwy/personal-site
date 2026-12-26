@@ -1,10 +1,10 @@
 // The builder as plain JSON in, JSON out, for apps that run it in JavaScriptCore (AtaninKit).
 // The website doesn't load this file. tools/bundle-engine.mjs packs it with the modules it uses.
-import * as G from './grammar.js?v=af98dcee';
-import * as Q from './quenya.js?v=af98dcee';
-import { elvish, english } from './transcribe.js?v=af98dcee';
-import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, ENGLISH, wordUrl, citation, setSources } from './text.js?v=af98dcee';
-import { lex, newId, newKey, tidy, pos, KINDS, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take, unspoken, blank, PRONOUN_TIP } from './builder.js?v=af98dcee';
+import * as G from './grammar.js?v=c984e2c4';
+import * as Q from './quenya.js?v=c984e2c4';
+import { elvish, english } from './transcribe.js?v=c984e2c4';
+import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, ENGLISH, wordUrl, citation, setSources } from './text.js?v=c984e2c4';
+import { lex, newId, newKey, tidy, pos, KINDS, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take, unspoken, blank, PRONOUN_TIP } from './builder.js?v=c984e2c4';
 
 let rules = [];
 export function start({ q, s, rules: r, sources }) { lex.q = q; lex.s = s; rules = r; setSources(sources); return true; }

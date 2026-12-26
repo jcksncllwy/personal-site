@@ -1,11 +1,11 @@
-import * as G from './grammar.js?v=af98dcee';
-import { h, renderCard, toPNG } from './card.js?v=af98dcee';
-import { tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL, ENGLISH } from './text.js?v=af98dcee';
-import { lex, newId, newKey, tidy, pos, KINDS, kindOf, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take as addWord, unspoken, blank, PRONOUN_TIP } from './builder.js?v=af98dcee';
-import * as Q from './quenya.js?v=af98dcee';
+import * as G from './grammar.js?v=c984e2c4';
+import { h, renderCard, toPNG, TENG } from './card.js?v=c984e2c4';
+import { tengwar, englishTengwar, wordUrl, citation, setSources, LANG, LABEL, ENGLISH } from './text.js?v=c984e2c4';
+import { lex, newId, newKey, tidy, pos, KINDS, kindOf, search, formsOf, norm, fill, derive, entryOf, adopt, checks, panel, choose, useAlt, settle, take as addWord, unspoken, blank, PRONOUN_TIP } from './builder.js?v=c984e2c4';
+import * as Q from './quenya.js?v=c984e2c4';
 
 const $main = document.getElementById('main'), $toast = document.getElementById('toast');
-const get = u => fetch(u + '?v=af98dcee').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
+const get = u => fetch(u + '?v=c984e2c4').then(r => { if (!r.ok) throw Error(`Couldn’t load ${u}`); return r.json(); });
 // The key keeps the site's first name, so drafts saved before the rename still open.
 const STORE = 'atanion-workshop';
 let rules, sources, signs, timer;
@@ -66,8 +66,8 @@ async function edit(id) {
   const all = () => { preview(); draw(); };
   const field = (lab, obj, key, o = {}) => { const el = h(o.area ? 'textarea' : 'input', { rows: o.area ? '2' : null, class: o.cls, placeholder: o.ph, oninput: () => { obj[key] = el.value; o.then?.(); preview(); } }); el.value = obj[key] || ''; return h('label', { class: o.wide ? 'wide' : '' }, lab, el); };
 
-  function signEditor(label, value, set) {
-    const ta = h('textarea', { class: 'tw', rows: '2', 'aria-label': label, oninput: () => { set(ta.value); preview(); } });
+  function signEditor(label, tag, value, set) {
+    const ta = h('textarea', { class: 'tw', lang: tag, rows: '2', 'aria-label': label, oninput: () => { set(ta.value); preview(); } });
     const put = s => { const a = ta.selectionStart, b = ta.selectionEnd; ta.setRangeText(s, a, b, 'end'); set(ta.value); preview(); ta.focus(); };
     const fillPad = () => ta.value || (ta.value = value());
     return h('details', { ontoggle: fillPad }, h('summary', {}, label), h('p', { class: 'small muted' }, 'Changes here replace the automatic spelling.'), ta,
@@ -81,7 +81,7 @@ async function edit(id) {
     left.replaceChildren(...[
       h('div', { class: 'box' }, field('English phrase', c, 'phrase', { then: () => {} }), field('Where the quote is from (optional)', c, 'source', { ph: 'Arwen, The Return of the King' }),
         pick('English spelling', ENGLISH, c.english.style, v => { c.english.style = v; c.english.tengwar = ''; all(); }),
-        signEditor('Adjust the English Tengwar', () => englishTengwar(c), v => c.english.tengwar = v)),
+        signEditor('Adjust the English Tengwar', TENG.en, () => englishTengwar(c), v => c.english.tengwar = v)),
       h('div', { class: 'tabs' }, ['q', 's'].map(l => h('button', { 'aria-pressed': String(l === lang), onclick: async () => { await load(l); lang = l; sel = -1; picking = true; entry = null; swap = null; query = ''; draw(); } }, LANG[l]))),
       h('div', { class: 'box' }, h('h2', {}, `${LANG[lang]} words`),
         b.words.length ? h('div', { class: 'words' }, b.words.map((x, i) => h('button', { 'aria-pressed': String(i === sel && !picking), onclick: async () => { sel = i; picking = false; swap = null; entry = lex[lang].find(e => e.i === x.id) || null; draw(); } }, x.f || '…', h('small', {}, x.lit)))) : h('p', { class: 'muted' }, 'No words yet. Pick an English word below, or search.'),
@@ -91,7 +91,7 @@ async function edit(id) {
       issues.length ? h('div', { class: 'box' }, h('h2', {}, 'Worth checking'), h('ul', { class: 'checks' }, issues.map(x => h('li', {}, h('span', { class: 'warn' }, x.t, x.rule ? [' ', ruleLink(x.rule)] : null), x.fix ? h('button', { onclick: () => { x.fix(); all(); } }, 'Apply') : null)))) : null,
       picking ? (entry ? entryBox(entry, null) : finder()) : w ? wordBox(b, w) : null,
       lang === 'q' && b.words.some(x => x.spec) ? settingsBox(b) : null,
-      b.words.length ? h('div', { class: 'box' }, field(`Note under the ${LANG[lang]} translation (optional)`, b, 'note', { area: true, ph: 'Why it’s worded this way' }), signEditor(`Adjust the ${LANG[lang]} Tengwar`, () => tengwar(b), v => b.tengwar = v)) : null].flat(9).filter(Boolean));
+      b.words.length ? h('div', { class: 'box' }, field(`Note under the ${LANG[lang]} translation (optional)`, b, 'note', { area: true, ph: 'Why it’s worded this way' }), signEditor(`Adjust the ${LANG[lang]} Tengwar`, TENG[lang], () => tengwar(b), v => b.tengwar = v)) : null].flat(9).filter(Boolean));
     scrollTo(0, y);
   }
 

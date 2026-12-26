@@ -1,5 +1,7 @@
 // The card (used for both the live page and the PNG) and the PNG painter.
-import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, wordUrl, citation } from './text.js?v=af98dcee';
+import { LANG, LABEL, MEANS, SAYS, sentence, tengwar, englishTengwar, wordUrl, citation } from './text.js?v=c984e2c4';
+/** Language tags for text in Tengwar: ISO 15924 calls the script Teng. */
+export const TENG = { en: 'en-Teng', q: 'qya-Teng', s: 'sjn-Teng' };
 export function h(tag, props, ...kids) {
   const el = document.createElement(tag);
   for (const [k, v] of Object.entries(props || {})) {
@@ -20,13 +22,13 @@ export function renderCard(card, rules, { links = true } = {}) {
   const inline = s => (s || '').split(/(\*\*[^*]+\*\*|\*[^*]+\*)/).map(p => /^\*\*.+\*\*$/.test(p) ? h('b', {}, p.slice(2, -2)) : /^\*.+\*$/.test(p) ? h('i', {}, p.slice(1, -1)) : p);
   return h('article', { class: 'card' },
     h('header', {}, h('h1', {}, `“${card.phrase}”`), h('p', {}, SAYS.head)),
-    h('section', { class: 'en' }, h('h2', {}, 'English, written in Tengwar'), h('div', { class: 't' }, englishTengwar(card)),
+    h('section', { class: 'en' }, h('h2', {}, 'English, written in Tengwar'), h('div', { class: 't', lang: TENG.en }, englishTengwar(card)),
       h('p', {}, SAYS.english)),
     blocks.length ? h('section', {}, h('h2', {}, 'How to read the word notes'),
       h('p', {}, SAYS.key),
       labels.map(l => h('div', { class: 'k' }, h('b', { class: l }, LABEL[l]), h('span', {}, MEANS[l])))) : null,
     blocks.map(b => h('section', {}, h('h2', {}, `Translated into ${LANG[b.lang]}`),
-      h('div', { class: 't' }, tengwar(b)), h('p', { class: 'l', lang: b.lang === 'q' ? 'qya' : 'sjn' }, sentence(b)),
+      h('div', { class: 't', lang: TENG[b.lang] }, tengwar(b)), h('p', { class: 'l', lang: b.lang === 'q' ? 'qya' : 'sjn' }, sentence(b)),
       h('p', { class: 'g' }, 'Word for word: ' + b.words.map(w => w.lit).filter(Boolean).join(' · ')),
       b.words.map(w => h('div', { class: 'w' }, h('b', { class: 'f' }, wordUrl(w.id) ? link(wordUrl(w.id), w.f) : w.f),
         h('div', { class: 'd' }, h('p', {}, w.gram ? h('b', {}, w.gram.replace(/\.?$/, '. ')) : null, inline(w.note)),
